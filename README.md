@@ -44,6 +44,9 @@ Mistakes show the rule and are asked again at the end.
 
 A good routine is ten minutes a day: a lesson, then a word session.
 
+**Messages**: opening the app shows a song, a joke or a tip. Press `n` for another
+one, or carry on with any other key.
+
 ## Listening
 
 Press `p` (`ctrl+p` while typing) to hear the German on the screen, and again to
@@ -56,8 +59,8 @@ work offline.
 Lessons are text files in `data/lessons/`; the format is described in the README
 there.
 
-For the rest, edit `data/words.txt`, `data/verbs.txt` or add a file to
-`data/sheets/`. Rebuild afterwards. The formats are described at the top of the files. `go test` catches
+For the rest, edit `data/words.txt`, `data/verbs.txt`, `data/messages.txt`
+or add a file to `data/sheets/`. Rebuild afterwards. The formats are described at the top of the files. `go test` catches
 duplicates and ambiguous translations.
 
 Your progress lives in `~/.local/share/german/progress.json`, outside the
@@ -71,6 +74,7 @@ repository.
 | `lessons.go`, `practice.go`, `drills.go` | what gets asked |
 | `session.go`, `answer.go` | asking questions and checking answers |
 | `progress.go` | saved progress and the review schedule |
+| `greeting.go` | the message shown when the app opens |
 | `reader.go`, `verbs.go` | cheatsheets, verb tables, conjugation |
 | `voice.go` | pronunciation |
 | `data.go`, `data/` | the learning material, built into the program |

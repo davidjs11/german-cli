@@ -11,7 +11,6 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/x/ansi"
 )
 
 const (
@@ -442,7 +441,7 @@ func (s *session) summary(t theme, w, h int) string {
 // centered centres each block, which may span several lines, within w.
 func centered(w int, blocks ...string) string {
 	for i, b := range blocks {
-		blocks[i] = center(w, lipgloss.NewStyle().Align(lipgloss.Center).Render(ansi.Wordwrap(b, w, "")))
+		blocks[i] = center(w, lipgloss.NewStyle().Align(lipgloss.Center).Render(lipgloss.Wrap(b, w, "")))
 	}
 	return strings.Join(blocks, "\n")
 }

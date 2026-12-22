@@ -43,10 +43,11 @@ type Verb struct {
 
 // Data is all the learning material.
 type Data struct {
-	Words   []Word
-	Verbs   []Verb
-	Topics  []string
-	Lessons []Lesson
+	Words    []Word
+	Verbs    []Verb
+	Topics   []string
+	Lessons  []Lesson
+	Messages []Message
 }
 
 func loadData() (*Data, error) {
@@ -102,8 +103,13 @@ func loadData() (*Data, error) {
 			d.Topics = append(d.Topics, w.Topic)
 		}
 	}
-	d.Lessons, err = loadLessons(d.Words)
-	return d, err
+	if d.Lessons, err = loadLessons(d.Words); err != nil {
+		return nil, err
+	}
+	if d.Messages, err = loadMessages(); err != nil {
+		return nil, err
+	}
+	return d, nil
 }
 
 // eachLine calls fn with the current [topic] and the "|"-separated fields of

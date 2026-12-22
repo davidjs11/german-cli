@@ -1,0 +1,39 @@
+# Little messages shown when the app opens, one per line:
+#   song | title | artist, year | why listen
+#   joke | German | English | the pun explained
+#   tip  | text | |
+
+song | 99 Luftballons | Nena, 1983 | A classic with clear singing, and good practice for the number 99: neunundneunzig.
+song | Major Tom (Völlig losgelöst) | Peter Schilling, 1983 | Space adventure with a chorus you will not get out of your head.
+song | Haus am See | Peter Fox, 2008 | A dream about a house by the lake. Fast verses, easy chorus.
+song | Ein Kompliment | Sportfreunde Stiller, 2002 | Slow and friendly, full of nice things to say to someone.
+song | Das Modell | Kraftwerk, 1978 | Slow, short and very clearly pronounced. Ideal for beginners.
+song | Du hast | Rammstein, 1997 | Listen for the pun: du hast (you have) sounds just like du hasst (you hate).
+song | Tage wie diese | Die Toten Hosen, 2012 | Everyone in Germany can sing this one. The title means "days like these".
+song | Alles nur geklaut | Die Prinzen, 1993 | A funny song sung by former choirboys. The title means "all just stolen".
+song | Auf uns | Andreas Bourani, 2014 | The song of the 2014 World Cup summer. The title means "here's to us".
+song | Lieblingsmensch | Namika, 2015 | The title is a lovely word: your favourite person.
+song | Perfekte Welle | Juli, 2004 | Pop rock about the perfect wave. The chorus is easy to follow.
+song | Männer | Herbert Grönemeyer, 1984 | A list of what men are like, so you hear many short sentences.
+song | Junge | Die Ärzte, 2007 | Parents complaining to their son. Great for everyday phrases.
+
+joke | Was ist orange und wandert durch die Berge? Eine Wanderine. | What is orange and hikes through the mountains? | Mandarine (mandarin) + wandern (to hike).
+joke | Was ist grün und klopft an die Tür? Ein Klopfsalat. | What is green and knocks at the door? | Kopfsalat (lettuce) + klopfen (to knock).
+joke | Was essen Autos am liebsten? Parkplätzchen. | What do cars like to eat best? | Parkplatz is a parking space, and Plätzchen are cookies.
+joke | Wie nennt man einen Cowboy ohne Pferd? Sattelschlepper. | What do you call a cowboy without a horse? | A Sattelschlepper is a big truck, but literally someone who drags a saddle.
+joke | Was macht ein Clown im Büro? Faxen. | What does a clown do in the office? | Faxen means to send a fax, and Faxen machen means to fool around.
+joke | Was sagt der große Stift zum kleinen Stift? Wachsmalstift! | What does the big pencil say to the small one? | A Wachsmalstift is a crayon. "Wachs mal, Stift!" means "grow, pencil!"
+joke | Treffen sich zwei Magnete. Sagt der eine: Was soll ich heute bloß anziehen? | Two magnets meet. One says: What on earth shall I wear today? | anziehen means to wear and also to attract.
+joke | Was ist braun und schwimmt unter Wasser? Ein U-Brot. | What is brown and swims under water? | U-Boot (submarine) + Brot (bread).
+
+tip | Ten minutes every day beat an hour on Sunday. | |
+tip | Learn every noun together with its article, as if it were one word: not Tisch, but der Tisch. | |
+tip | Say words aloud, even if it feels silly. Your mouth has to learn German too. | |
+tip | Press p to hear the German on the screen. Press it again to hear it slower. | |
+tip | Long German words are short words glued together. Read them from the end: Handschuh is a shoe for the hand, so a glove. | |
+tip | Set your phone to German for a day. You already know where everything is. | |
+tip | Watch a film you know well in German, with German subtitles. | |
+tip | Stick notes on things at home: die Tür, der Tisch, das Fenster. | |
+tip | Talk to yourself about what you are doing: Ich trinke Kaffee. Ich gehe jetzt. | |
+tip | Mistakes are fine. People will understand you even if you mix up der, die and das. | |
+tip | Many words are close to English: Haus, Wasser, Finger, Freund. Guess first, then check. | |

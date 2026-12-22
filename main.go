@@ -59,6 +59,7 @@ func run(args []string) error {
 // open goes to the screen named on the command line; esc leads to the menu.
 func (a *App) open(args []string) error {
 	if len(args) == 0 {
+		a.push(newGreeting(a.data))
 		return nil
 	}
 	if len(args) > 2 && (args[0] != "practice" || len(args) > 3) {

@@ -285,3 +285,35 @@ func TestSpeech(t *testing.T) {
 	a.push(newSheetReader(0))
 	press(t, a, "p") // nothing to pronounce, must not crash
 }
+
+func TestGreeting(t *testing.T) {
+	a := testApp(t, minWidth, minHeight)
+	if err := a.open(nil); err != nil {
+		t.Fatal(err)
+	}
+	g := a.top().(*greeting)
+	for i, m := range a.data.Messages {
+		g.at = i
+		got := press(t, a, "p")
+		words := strings.Fields(m.Text + " " + m.Sub + " " + m.Note)
+		for _, w := range words {
+			if !strings.Contains(got, w) {
+				t.Errorf("%q is missing from:\n%s", w, got)
+				break
+			}
+		}
+		if (g.speech() == "") != (m.Kind == "tip") {
+			t.Errorf("wrong speech for %+v", m)
+		}
+	}
+	for range 50 {
+		before := g.at
+		if press(t, a, "n"); g.at == before {
+			t.Fatal("n showed the same message again")
+		}
+	}
+	press(t, a, "down") // closes the window and moves in the menu
+	if h, ok := a.top().(*home); !ok || h.section != secWords {
+		t.Error("the key should have reached the menu")
+	}
+}
