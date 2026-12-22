@@ -3,7 +3,7 @@
 A small, colourful full-screen German trainer for the terminal.
 
 It has short daily lessons (A1), vocabulary with spaced repetition, translation
-practice, generated grammar drills, cheatsheets, verb tables and pronunciation.
+practice, generated grammar drills, cheatsheets and pronunciation.
 
 ## Getting started
 
@@ -20,7 +20,7 @@ shows the keys that work. You can also jump straight in:
                             translate words
     german drill [name]     a grammar drill
     german sheet <name>     a cheatsheet
-    german verb <verb>      a verb
+    german word [word]      look up a word, in German or English
 
 No umlaut keys? Type ae, oe, ue, ss.
 
@@ -29,7 +29,11 @@ No umlaut keys? Type ae, oe, ue, ss.
 **Lessons** explain one topic each, then test it. Take one a day, in order. When
 you finish one, its words join your reviews.
 
-**Words** use spaced repetition: each time you remember a word it comes back
+**Vocabulary** lists every word. Filter by type (nouns, irregular verbs, ...), topic or
+your progress, or search with `/`. Each word has a page with its meaning, forms and
+examples. Press `s` to study the words you filtered.
+
+**Learn & review** uses spaced repetition: each time you remember a word it comes back
 later (1, 3, 7, 16, 35 days); if you miss it, it comes back tomorrow. Young words
 are asked German → English, older ones English → German. Each session adds five
 new words. Nouns are always shown with their article, coloured by gender.
@@ -59,8 +63,8 @@ work offline.
 Lessons are text files in `data/lessons/`; the format is described in the README
 there.
 
-For the rest, edit `data/words.txt`, `data/verbs.txt`, `data/messages.txt`
-or add a file to `data/sheets/`. Rebuild afterwards. The formats are described at the top of the files. `go test` catches
+For the rest, edit `data/words.txt`, `data/verbs.txt`, `data/examples.txt`,
+`data/messages.txt` or add a file to `data/sheets/`. Rebuild afterwards. The formats are described at the top of the files. `go test` catches
 duplicates and ambiguous translations.
 
 Your progress lives in `~/.local/share/german/progress.json`, outside the
@@ -75,7 +79,8 @@ repository.
 | `session.go`, `answer.go` | asking questions and checking answers |
 | `progress.go` | saved progress and the review schedule |
 | `greeting.go` | the message shown when the app opens |
-| `reader.go`, `verbs.go` | cheatsheets, verb tables, conjugation |
+| `vocab.go`, `verbs.go` | word list, word pages, conjugation |
+| `reader.go` | cheatsheets |
 | `voice.go` | pronunciation |
 | `data.go`, `data/` | the learning material, built into the program |
 

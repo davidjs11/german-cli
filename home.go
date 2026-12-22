@@ -15,19 +15,18 @@ const menuWidth = 24
 
 const (
 	secLessons = iota
-	secWords
+	secVocab
 	secPractice
 	secGrammar
 	secSheets
-	secVerbs
 	secProgress
 	sections
 )
 
-var sectionNames = [sections]string{"Lessons", "Words", "Practice", "Grammar", "Cheatsheets", "Verbs", "Progress"}
+var sectionNames = [sections]string{"Lessons", "Vocabulary", "Practice", "Grammar", "Cheatsheets", "Progress"}
 
 func (t theme) section(i int) color.Color {
-	return [sections]color.Color{t.der, t.green, t.yellow, t.orange, t.cyan, t.purple, t.die}[i]
+	return [sections]color.Color{t.der, t.green, t.yellow, t.orange, t.purple, t.die}[i]
 }
 
 // home is the main screen: sections on the left, their contents on the right.
@@ -73,7 +72,7 @@ func (h *home) update(a *App, msg tea.Msg) tea.Cmd {
 		*pos = 0
 	case "end", "G":
 		*pos = n - 1
-	case "1", "2", "3", "4", "5", "6", "7":
+	case "1", "2", "3", "4", "5", "6":
 		h.section, _ = strconv.Atoi(k)
 		h.section--
 		h.focus = false
@@ -97,21 +96,26 @@ func (h *home) rows(a *App) []row {
 	switch h.section {
 	case secLessons:
 		rows = a.lessonRows()
-	case secWords:
-		for _, topic := range append([]string{""}, a.data.Topics...) {
-			words := a.data.In(topic)
-			due, fresh := a.progress.Split(words, time.Now())
-			started := len(words) - len(fresh)
-			detail := t.meter(started, len(words), 14, t.cyan, t.green) +
-				fg(t.dim, fmt.Sprintf(" %3d/%-3d", started, len(words)))
-			if len(due) > 0 {
-				detail += bold(t.orange, fmt.Sprintf(" %d due", len(due)))
+	case secVocab:
+		due, fresh := a.progress.Split(a.data.Words, time.Now())
+		rows = append(rows, row{"learn & review", bold(t.orange, fmt.Sprintf("%d due", len(due))) +
+			fg(t.dim, " · ") + bold(t.green, fmt.Sprintf("%d new", min(len(fresh), newPerSession))),
+			func(a *App) tea.Cmd { return a.startWords("") }})
+		for _, kind := range append([]string{"all words"}, wordTypes...) {
+			n, started := 0, 0
+			for _, w := range a.data.Words {
+				if kind == "all words" || w.Is(kind) {
+					n++
+					if a.progress.stage(w) != "new" {
+						started++
+					}
+				}
 			}
-			name := topic
-			if topic == "" {
-				name = "everything"
-			}
-			rows = append(rows, row{name, detail, func(a *App) tea.Cmd { return a.startWords(topic) }})
+			rows = append(rows, row{kind, t.meter(started, n, 14, t.cyan, t.green) +
+				fg(t.dim, fmt.Sprintf(" %d/%d", started, n)), func(a *App) tea.Cmd {
+				a.push(newBrowser(a, kind))
+				return nil
+			}})
 		}
 	case secPractice:
 		rows = a.practiceRows()
@@ -127,13 +131,6 @@ func (h *home) rows(a *App) []row {
 			title, _, _ := readSheet(name)
 			rows = append(rows, row{name, fg(t.dim, title), func(a *App) tea.Cmd {
 				a.push(newSheetReader(i))
-				return nil
-			}})
-		}
-	case secVerbs:
-		for i, v := range a.data.Verbs {
-			rows = append(rows, row{v.Infinitive, fg(t.dim, v.English), func(a *App) tea.Cmd {
-				a.push(newVerbReader(a.data, i))
 				return nil
 			}})
 		}
@@ -209,27 +206,17 @@ func selected(c color.Color, s string, w int, active bool) string {
 func (a *App) statsView(height int) string {
 	t := a.theme
 	const width = 18
-	boxes := make([]int, len(intervals))
+	count := map[string]int{}
 	for _, w := range a.data.Words {
-		boxes[a.progress.Cards[w.German()].Box]++
+		count[a.progress.stage(w)]++
 	}
 	total := len(a.data.Words)
 	line := func(name string, part, total int, value string, from, to color.Color) string {
 		return fmt.Sprintf("%-11s", name) + t.meter(part, total, width, from, to) + " " + fg(t.dim, value)
 	}
-	stages := []struct {
-		name string
-		n    int
-		c    color.Color
-	}{
-		{"new", boxes[0], t.dim},
-		{"learning", boxes[1] + boxes[2], t.orange},
-		{"familiar", boxes[3], t.cyan},
-		{"well known", boxes[4] + boxes[5], t.green},
-	}
-	out := []string{bold(t.green, "Words")}
-	for _, s := range stages {
-		out = append(out, line(s.name, s.n, total, strconv.Itoa(s.n), s.c, s.c))
+	out := []string{bold(t.green, "Vocabulary")}
+	for _, st := range stages {
+		out = append(out, line(st, count[st], total, strconv.Itoa(count[st]), t.stage(st), t.stage(st)))
 	}
 	gap := []string{""}
 	if height < 16 {

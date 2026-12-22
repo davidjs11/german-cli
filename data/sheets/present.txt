@@ -12,4 +12,4 @@ Present tense
   Some verbs change their vowel, only for du and er/sie/es:
     a → ä   fahren, fährt      e → i   geben, gibt      e → ie   sehen, sieht
 
-  Every verb in the list has its own page under "verbs".
+  Every verb has its own page in the vocabulary.

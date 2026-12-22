@@ -2,6 +2,7 @@ package main
 
 import (
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -24,7 +25,7 @@ func testApp(t *testing.T, w, h int) *App {
 // press sends keys and checks that every frame exactly fills the window.
 func press(t *testing.T, a *App, keys ...string) string {
 	t.Helper()
-	special := map[string]rune{"enter": tea.KeyEnter, "esc": tea.KeyEscape,
+	special := map[string]rune{"tab": tea.KeyTab, "enter": tea.KeyEnter, "esc": tea.KeyEscape,
 		"down": tea.KeyDown, "up": tea.KeyUp, "left": tea.KeyLeft, "right": tea.KeyRight}
 	for _, k := range keys {
 		if code, ok := special[k]; ok {
@@ -313,7 +314,73 @@ func TestGreeting(t *testing.T) {
 		}
 	}
 	press(t, a, "down") // closes the window and moves in the menu
-	if h, ok := a.top().(*home); !ok || h.section != secWords {
+	if h, ok := a.top().(*home); !ok || h.section != secVocab {
 		t.Error("the key should have reached the menu")
+	}
+}
+
+func TestVocabulary(t *testing.T) {
+	a := testApp(t, minWidth, minHeight)
+	for word := range a.data.Examples {
+		if !slices.ContainsFunc(a.data.Words, func(w Word) bool { return w.German() == word }) {
+			t.Errorf("examples.txt has an unknown word %q", word)
+		}
+	}
+	for i, w := range a.data.Words {
+		if len(a.data.Examples[w.German()]) == 0 {
+			t.Errorf("%s has no example", w.German())
+		}
+		p := &wordPage{data: a.data, words: a.data.Words, at: i}
+		if n := max(len(p.facts(a, 33)), len(p.examples(a.theme, minWidth-4-34))); n > minHeight-4 {
+			t.Errorf("the page of %s is %d lines too long", w.German(), n-minHeight+4)
+		}
+		a.push(p)
+		for range p.say() {
+			if got := press(t, a, "down"); strings.Contains(got, "…") {
+				t.Errorf("cut off:\n%s", got)
+			}
+		}
+		press(t, a, "esc")
+		if !slices.ContainsFunc(wordTypes, w.Is) {
+			t.Errorf("%s has no type", w.German())
+		}
+	}
+}
+
+func TestVocabularyFilters(t *testing.T) {
+	a := testApp(t, minWidth, minHeight)
+	b := newBrowser(a, "irregular verbs")
+	a.push(b)
+	has := func(german string) bool {
+		return slices.ContainsFunc(b.words, func(w Word) bool { return w.German() == german })
+	}
+	if !has("gehen") || !has("sein") || !has("verstehen") || has("machen") || has("arbeiten") || has("öffnen") || has("antworten") {
+		t.Errorf("irregular verbs: %d found", len(b.words))
+	}
+	if got := press(t, a, "tab"); !strings.Contains(got, "‹irregular verbs›") {
+		t.Errorf("the filter is cut off:\n%s", got)
+	}
+	press(t, a, "left", "left")           // back to nouns
+	press(t, a, "down", "right", "right") // second topic: food
+	for _, w := range b.words {
+		if w.Topic != "food" || w.Article == "" {
+			t.Errorf("unexpected %s", w.German())
+		}
+	}
+	if len(b.words) == 0 {
+		t.Error("no food")
+	}
+	press(t, a, "tab", "/", "apple") // p is part of the search, not "listen"
+	if len(b.words) != 1 || !has("der Apfel") {
+		t.Errorf("search found %d words", len(b.words))
+	}
+	press(t, a, "enter", "enter")
+	if p, ok := a.top().(*wordPage); !ok || p.speech() != "der Apfel" {
+		t.Error("the word page did not open")
+	}
+	press(t, a, "esc", "/", "zzz", "enter", "enter", "down", "p", "s") // no matches, must not crash
+	press(t, a, "/", "esc", "s")
+	if s, ok := a.top().(*session); !ok || len(s.fresh) != newPerSession || s.fresh[0].Topic != "food" {
+		t.Error("s should study the filtered words")
 	}
 }

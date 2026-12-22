@@ -12,12 +12,14 @@ var dataFS embed.FS
 
 // Word is one vocabulary entry. Article is empty for anything but nouns.
 type Word struct {
-	Topic   string
-	Article string
-	Text    string // without the article
-	English string // alternatives separated by " / "
-	Plural  string // empty when there is none to practise
-	Weak    bool   // adds -(e)n outside the nominative
+	Topic    string
+	Article  string
+	Text     string // without the article
+	English  string // alternatives separated by " / "
+	Plural   string // empty when there is none to practise
+	Weak     bool   // adds -(e)n outside the nominative
+	Feminine string // die Lehrerin for der Lehrer
+	Verb     *Verb
 }
 
 // German returns the word as it should be learnt: nouns carry their article.
@@ -48,6 +50,7 @@ type Data struct {
 	Topics   []string
 	Lessons  []Lesson
 	Messages []Message
+	Examples map[string][]Example // by German word
 }
 
 func loadData() (*Data, error) {
@@ -67,7 +70,18 @@ func loadData() (*Data, error) {
 				w.Plural = f[2]
 			}
 		}
-		w.Weak = len(f) > 3 && f[3] == "weak"
+		if len(f) > 3 {
+			for flag := range strings.SplitSeq(f[3], ", ") {
+				feminine, ok := strings.CutPrefix(flag, "f=")
+				if !ok && flag != "weak" {
+					return fmt.Errorf("unknown flag %q", flag)
+				}
+				w.Weak = w.Weak || !ok
+				if ok {
+					w.Feminine = feminine
+				}
+			}
+		}
 		d.Words = append(d.Words, w)
 		return nil
 	})
@@ -90,7 +104,7 @@ func loadData() (*Data, error) {
 			v.Participle = f[4]
 		}
 		d.Verbs = append(d.Verbs, v)
-		d.Words = append(d.Words, Word{Topic: "verbs", Text: v.Infinitive, English: v.English})
+		d.Words = append(d.Words, Word{Topic: "verbs", Text: v.Infinitive, English: v.English, Verb: &v})
 		return nil
 	})
 	if err != nil {
@@ -104,6 +118,9 @@ func loadData() (*Data, error) {
 		}
 	}
 	if d.Lessons, err = loadLessons(d.Words); err != nil {
+		return nil, err
+	}
+	if d.Examples, err = loadExamples(); err != nil {
 		return nil, err
 	}
 	if d.Messages, err = loadMessages(); err != nil {

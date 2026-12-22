@@ -1,7 +1,9 @@
 # Format:  german | english / alternatives (hint) | plural | flags
 # "[name]" starts a topic. New words are introduced in file order.
 # plural: only for nouns; "-" = no usual plural, "pl" = plural-only noun.
-# flags: "weak" = noun that adds -(e)n outside the nominative (den Studenten).
+# flags: "weak" = noun that adds -(e)n outside the nominative (den Studenten),
+#        "f=Lehrerin" = the feminine form. Separate several with commas.
+# Every word needs a sentence in examples.txt.
 
 [basics]
 ja | yes
@@ -53,7 +55,7 @@ Entschuldigung | excuse me / sorry
 der Mann | man | Männer
 die Frau | woman | Frauen
 das Kind | child / kid | Kinder
-der Freund | friend (male) | Freunde
+der Freund | friend (male) | Freunde | f=Freundin
 die Mutter | mother | Mütter
 der Vater | father | Väter
 die Eltern | parents | pl
@@ -63,8 +65,8 @@ der Sohn | son | Söhne
 die Tochter | daughter | Töchter
 der Junge | boy | Jungen | weak
 das Mädchen | girl | Mädchen
-der Lehrer | teacher (male) | Lehrer
-der Arzt | doctor (male) | Ärzte
+der Lehrer | teacher (male) | Lehrer | f=Lehrerin
+der Arzt | doctor (male) | Ärzte | f=Ärztin
 der Mensch | human / person | Menschen | weak
 
 [food]
@@ -124,12 +126,25 @@ der Brief | letter (mail) | Briefe
 das Bild | picture / image | Bilder
 die Uhr | clock / watch | Uhren
 das Geld | money | -
+
+[animals]
 der Hund | dog | Hunde
 die Katze | cat | Katzen
 der Vogel | bird | Vögel
 das Pferd | horse | Pferde
+
+[nature]
 der Baum | tree | Bäume
 die Blume | flower | Blumen
+
+[work]
+die Arbeit | work / job | Arbeiten
+das Büro | office | Büros
+die Firma | company | Firmen
+der Chef | boss (male) | Chefs | f=Chefin
+der Kollege | colleague (male) | Kollegen | weak, f=Kollegin
+der Termin | appointment | Termine
+die Pause | break | Pausen
 
 [time]
 der Tag | day | Tage

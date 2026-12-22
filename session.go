@@ -76,22 +76,28 @@ func (d *Data) In(topic string) []Word {
 	return out
 }
 
-// startWords opens a session of due reviews plus a few new words.
+// startWords opens a session from a topic, or from everything.
 func (a *App) startWords(topic string) tea.Cmd {
+	name := topic
+	if topic == "" {
+		name = "learn & review"
+	}
+	return a.studyWords(name, a.data.In(topic))
+}
+
+// studyWords opens a session of due reviews plus a few new words.
+func (a *App) studyWords(name string, words []Word) tea.Cmd {
 	now := time.Now()
-	due, fresh := a.progress.Split(a.data.In(topic), now)
+	due, fresh := a.progress.Split(words, now)
 	shuffle(due)
 	due = due[:min(len(due), maxReviews)]
 	fresh = fresh[:min(len(fresh), newPerSession)]
 	if len(due)+len(fresh) == 0 {
-		a.notice = "Nothing to review here today. Try a grammar drill."
+		a.notice = "Nothing to review here today. Try Practice instead."
 		return nil
 	}
-	s := &session{name: "words", section: secWords, fresh: fresh,
-		again: func(a *App) tea.Cmd { return a.startWords(topic) }}
-	if topic != "" {
-		s.name = topic
-	}
+	s := &session{name: name, section: secVocab, fresh: fresh,
+		again: func(a *App) tea.Cmd { return a.studyWords(name, words) }}
 	asked := append([]Word{}, fresh...)
 	shuffle(asked)
 	for _, w := range append(due, asked...) {
@@ -445,3 +451,5 @@ func centered(w int, blocks ...string) string {
 	}
 	return strings.Join(blocks, "\n")
 }
+
+func (s *session) typing() bool { return s.phase == asking && len(s.queue[s.at].Choices) == 0 }

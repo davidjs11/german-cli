@@ -68,8 +68,8 @@ func (a *App) save() tea.Cmd {
 
 // typing reports whether letters belong to an answer rather than being shortcuts.
 func (a *App) typing() bool {
-	s, ok := a.top().(*session)
-	return ok && s.phase == asking && len(s.queue[s.at].Choices) == 0
+	t, ok := a.top().(interface{ typing() bool })
+	return ok && t.typing()
 }
 
 // listen pronounces what is on the screen, unless that would give it away.

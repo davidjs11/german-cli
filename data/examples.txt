@@ -1,0 +1,193 @@
+# Example sentences:  word as in words.txt or verbs.txt | German | English
+# Several lines per word are fine. Sentences from the lessons are added
+# automatically when they contain the word.
+
+ja | Ja, gern! | Yes, gladly!
+nein | Nein, ich habe keine Zeit. | No, I don't have time.
+danke | Danke für den Kaffee! | Thanks for the coffee!
+bitte | Einen Tee, bitte. | A tea, please.
+hallo | Hallo, wie geht's? | Hi, how are you?
+tschüss | Tschüss, bis morgen! | Bye, see you tomorrow!
+und | Ich habe einen Hund und eine Katze. | I have a dog and a cat.
+oder | Kaffee oder Tee? | Coffee or tea?
+aber | Das Haus ist alt, aber schön. | The house is old but beautiful.
+nicht | Ich komme heute nicht. | I'm not coming today.
+auch | Ich lerne auch Deutsch. | I am learning German too.
+sehr | Der Film ist sehr gut. | The film is very good.
+hier | Ich wohne hier. | I live here.
+dort | Der Bahnhof ist dort. | The train station is there.
+heute | Heute habe ich Zeit. | Today I have time.
+morgen | Wir fahren morgen nach Berlin. | We are driving to Berlin tomorrow.
+gestern | Gestern war ich müde. | Yesterday I was tired.
+jetzt | Ich muss jetzt gehen. | I have to go now.
+immer | Er trinkt immer Tee. | He always drinks tea.
+nie | Sie isst nie Fleisch. | She never eats meat.
+oft | Wir gehen oft ins Kino. | We often go to the cinema.
+vielleicht | Vielleicht kommt er morgen. | Maybe he is coming tomorrow.
+mit | Ich fahre mit dem Zug. | I am going by train.
+ohne | Ich trinke Kaffee ohne Milch. | I drink coffee without milk.
+für | Das ist für dich. | This is for you.
+wer | Wer ist das? | Who is that?
+was | Was ist das? | What is that?
+wo | Wo ist der Bahnhof? | Where is the train station?
+wohin | Wohin gehst du? | Where are you going?
+woher | Woher kommen Sie? | Where are you from?
+wann | Wann kommt der Zug? | When does the train come?
+warum | Warum bist du müde? | Why are you tired?
+wie | Wie alt bist du? | How old are you?
+wie viel | Wie viel kostet das? | How much does that cost?
+guten Morgen | Guten Morgen, Anna! | Good morning, Anna!
+guten Tag | Guten Tag, Herr Müller! | Hello, Mr Müller!
+guten Abend | Guten Abend, Frau Schmidt! | Good evening, Mrs Schmidt!
+gute Nacht | Gute Nacht, schlaf gut! | Good night, sleep well!
+auf Wiedersehen | Auf Wiedersehen und danke! | Goodbye and thank you!
+Entschuldigung | Entschuldigung, wo ist der Bahnhof? | Excuse me, where is the station?
+der Mann | Der Mann liest die Zeitung. | The man is reading the newspaper.
+die Frau | Die Frau trinkt einen Kaffee. | The woman is drinking a coffee.
+das Kind | Das Kind spielt im Garten. | The child is playing in the garden.
+der Freund | Mein Freund wohnt in Hamburg. | My friend lives in Hamburg.
+die Mutter | Meine Mutter ist Lehrerin. | My mother is a teacher.
+der Vater | Mein Vater kocht gern. | My father likes cooking.
+die Eltern | Meine Eltern wohnen in Spanien. | My parents live in Spain.
+der Bruder | Mein Bruder ist zehn Jahre alt. | My brother is ten years old.
+die Schwester | Hast du eine Schwester? | Do you have a sister?
+der Sohn | Ihr Sohn geht zur Schule. | Her son goes to school.
+die Tochter | Unsere Tochter lernt Englisch. | Our daughter is learning English.
+der Junge | Der Junge spielt Fußball. | The boy is playing football.
+das Mädchen | Das Mädchen hat ein Fahrrad. | The girl has a bicycle.
+der Lehrer | Der Lehrer fragt die Kinder. | The teacher asks the children.
+der Arzt | Ich gehe morgen zum Arzt. | I am going to the doctor tomorrow.
+der Mensch | Jeder Mensch ist anders. | Every person is different.
+das Wasser | Das Wasser ist kalt. | The water is cold.
+das Brot | Ich kaufe Brot und Käse. | I am buying bread and cheese.
+der Käse | Der Käse kommt aus Holland. | The cheese comes from Holland.
+die Milch | Die Katze trinkt Milch. | The cat is drinking milk.
+der Kaffee | Der Kaffee ist heiß. | The coffee is hot.
+der Tee | Möchtest du einen Tee? | Would you like a tea?
+das Bier | Zwei Bier, bitte! | Two beers, please!
+der Wein | Der Wein ist sehr gut. | The wine is very good.
+der Apfel | Ich esse einen Apfel. | I am eating an apple.
+das Ei | Ich esse jeden Tag ein Ei. | I eat an egg every day.
+das Fleisch | Ich esse kein Fleisch. | I don't eat meat.
+der Fisch | Heute gibt es Fisch. | Today there is fish.
+die Kartoffel | Die Kartoffeln sind fertig. | The potatoes are ready.
+das Gemüse | Gemüse ist gesund. | Vegetables are healthy.
+das Obst | Wir kaufen Obst auf dem Markt. | We buy fruit at the market.
+der Kuchen | Der Kuchen schmeckt gut! | The cake tastes good!
+das Frühstück | Zum Frühstück esse ich Brot. | I have bread for breakfast.
+das Haus | Das Haus hat einen Garten. | The house has a garden.
+die Wohnung | Die Wohnung ist klein, aber schön. | The apartment is small but nice.
+das Zimmer | Mein Zimmer ist groß. | My room is big.
+die Küche | Wir essen in der Küche. | We eat in the kitchen.
+die Tür | Kannst du die Tür öffnen? | Can you open the door?
+das Fenster | Das Fenster ist offen. | The window is open.
+der Tisch | Das Buch liegt auf dem Tisch. | The book is on the table.
+der Stuhl | Der Stuhl ist sehr alt. | The chair is very old.
+das Bett | Das Kind liegt im Bett. | The child is in bed.
+die Lampe | Die Lampe ist neu. | The lamp is new.
+der Schlüssel | Wo ist mein Schlüssel? | Where is my key?
+der Garten | Im Garten steht ein Baum. | There is a tree in the garden.
+die Stadt | Berlin ist eine große Stadt. | Berlin is a big city.
+die Straße | Die Straße ist sehr lang. | The street is very long.
+der Bahnhof | Der Zug steht im Bahnhof. | The train is in the station.
+der Zug | Der Zug kommt um acht Uhr. | The train comes at eight o'clock.
+das Auto | Mein Auto ist rot. | My car is red.
+das Fahrrad | Ich fahre mit dem Fahrrad. | I am going by bike.
+der Flughafen | Wie komme ich zum Flughafen? | How do I get to the airport?
+die Schule | Die Schule beginnt um acht. | School starts at eight.
+das Geschäft | Das Geschäft ist heute zu. | The shop is closed today.
+die Brücke | Wir gehen über die Brücke. | We are walking over the bridge.
+das Krankenhaus | Sie arbeitet im Krankenhaus. | She works at the hospital.
+der Platz | Ist dieser Platz frei? | Is this seat free?
+das Buch | Das Buch ist interessant. | The book is interesting.
+die Zeitung | Er liest jeden Tag die Zeitung. | He reads the newspaper every day.
+das Handy | Mein Handy ist kaputt. | My phone is broken.
+der Computer | Der Computer ist sehr langsam. | The computer is very slow.
+die Tasche | Der Schlüssel ist in der Tasche. | The key is in the bag.
+der Brief | Ich schreibe einen Brief. | I am writing a letter.
+das Bild | Das Bild ist sehr schön. | The picture is very beautiful.
+die Uhr | Die Uhr ist neu. | The watch is new.
+das Geld | Ich habe kein Geld. | I have no money.
+der Hund | Der Hund schläft unter dem Tisch. | The dog is sleeping under the table.
+die Katze | Unsere Katze heißt Mimi. | Our cat is called Mimi.
+der Vogel | Der Vogel singt. | The bird is singing.
+das Pferd | Das Pferd läuft schnell. | The horse runs fast.
+der Baum | Der Baum ist hundert Jahre alt. | The tree is a hundred years old.
+die Blume | Die Blumen sind für dich. | The flowers are for you.
+die Arbeit | Ich gehe zur Arbeit. | I am going to work.
+das Büro | Sie ist noch im Büro. | She is still in the office.
+die Firma | Die Firma ist in München. | The company is in Munich.
+der Chef | Mein Chef ist nett. | My boss is nice.
+der Kollege | Mein Kollege kommt aus Wien. | My colleague is from Vienna.
+der Termin | Ich habe um zehn einen Termin. | I have an appointment at ten.
+die Pause | Wir machen eine Pause. | We are taking a break.
+der Tag | Der Tag war lang. | The day was long.
+die Nacht | Die Nacht ist kalt. | The night is cold.
+die Woche | Die Woche hat sieben Tage. | The week has seven days.
+der Monat | Ein Monat hat vier Wochen. | A month has four weeks.
+das Jahr | Das Jahr hat zwölf Monate. | The year has twelve months.
+die Stunde | Der Film dauert zwei Stunden. | The film lasts two hours.
+der Abend | Am Abend lese ich. | In the evening I read.
+die Zeit | Hast du heute Zeit? | Do you have time today?
+das Wochenende | Schönes Wochenende! | Have a nice weekend!
+gut | Das Essen ist gut. | The food is good.
+schlecht | Das Wetter ist schlecht. | The weather is bad.
+groß | Dein Haus ist sehr groß. | Your house is very big.
+klein | Das Zimmer ist klein. | The room is small.
+neu | Ist das Auto neu? | Is the car new?
+alt | Wie alt ist dein Bruder? | How old is your brother?
+jung | Der Lehrer ist noch jung. | The teacher is still young.
+schön | Die Stadt ist schön. | The city is beautiful.
+hässlich | Die Lampe ist hässlich. | The lamp is ugly.
+schnell | Das Auto ist schnell. | The car is fast.
+langsam | Bitte sprechen Sie langsam. | Please speak slowly.
+warm | Heute ist es warm. | It is warm today.
+kalt | Mir ist kalt. | I am cold.
+teuer | Das Handy ist zu teuer. | The phone is too expensive.
+billig | Das Brot ist billig. | The bread is cheap.
+müde | Ich bin sehr müde. | I am very tired.
+einfach | Die Frage ist einfach. | The question is easy.
+schwierig | Deutsch ist nicht schwierig! | German is not difficult!
+wichtig | Der Termin ist wichtig. | The appointment is important.
+glücklich | Wir sind sehr glücklich. | We are very happy.
+sein | Wir sind zu Hause. | We are at home.
+haben | Ich habe eine Frage. | I have a question.
+werden | Sie wird Ärztin. | She is becoming a doctor.
+gehen | Ich gehe nach Hause. | I am going home.
+kommen | Kommst du mit? | Are you coming along?
+machen | Was machst du heute? | What are you doing today?
+sagen | Was sagt er? | What is he saying?
+wohnen | Wo wohnen Sie? | Where do you live?
+heißen | Ich heiße Peter. | My name is Peter.
+sprechen | Sprechen Sie Englisch? | Do you speak English?
+lernen | Wir lernen zusammen. | We are studying together.
+arbeiten | Sie arbeitet im Büro. | She works in the office.
+essen | Er isst gern Fisch. | He likes eating fish.
+trinken | Was trinkst du? | What are you drinking?
+schlafen | Das Baby schläft. | The baby is sleeping.
+sehen | Siehst du den Vogel? | Do you see the bird?
+hören | Ich höre gern Musik. | I like listening to music.
+lesen | Sie liest ein Buch. | She is reading a book.
+schreiben | Er schreibt eine E-Mail. | He is writing an email.
+kaufen | Ich kaufe heute Brot. | I am buying bread today.
+geben | Er gibt mir das Buch. | He gives me the book.
+nehmen | Ich nehme den Bus. | I am taking the bus.
+finden | Ich finde meinen Schlüssel nicht. | I can't find my key.
+fragen | Darf ich etwas fragen? | May I ask something?
+antworten | Sie antwortet nicht. | She is not answering.
+fahren | Er fährt nach Köln. | He is driving to Cologne.
+laufen | Das Kind läuft zur Schule. | The child is running to school.
+fliegen | Wir fliegen nach Spanien. | We are flying to Spain.
+bleiben | Ich bleibe heute zu Hause. | I am staying at home today.
+helfen | Kannst du mir helfen? | Can you help me?
+spielen | Die Kinder spielen im Garten. | The children are playing in the garden.
+warten | Ich warte auf den Zug. | I am waiting for the train.
+denken | Ich denke an dich. | I am thinking of you.
+wissen | Ich weiß es nicht. | I don't know.
+kennen | Kennst du Berlin? | Do you know Berlin?
+öffnen | Er öffnet das Fenster. | He opens the window.
+verstehen | Verstehst du mich? | Do you understand me?
+können | Ich kann gut schwimmen. | I can swim well.
+müssen | Ich muss heute arbeiten. | I have to work today.
+wollen | Wir wollen Pizza essen. | We want to eat pizza.
+dürfen | Darf ich hier rauchen? | May I smoke here?

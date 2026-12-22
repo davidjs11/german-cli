@@ -85,7 +85,7 @@ func verbQuestion(d *Data) Question {
 	why := ""
 	switch {
 	case len(v.Forms) == 6:
-		why = v.Infinitive + " is irregular, see it under verbs"
+		why = v.Infinitive + " is irregular, see its page in the vocabulary"
 	case v.Stem != "" && (p == 1 || p == 2):
 		why = fmt.Sprintf("the stem of %s changes to %s- for du and er/sie/es", v.Infinitive, v.Stem)
 	}
@@ -149,7 +149,7 @@ var caseSentences = []struct {
 
 func caseQuestion(d *Data) Question {
 	s := pick(caseSentences)
-	topics := []string{"people", "home", "city", "things"}
+	topics := []string{"people", "home", "city", "things", "animals", "nature"}
 	if s.peopleOnly {
 		topics = topics[:1]
 	}

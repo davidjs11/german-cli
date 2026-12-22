@@ -58,3 +58,25 @@ func needsE(stem string) bool {
 	}
 	return false
 }
+
+// Irregular reports verbs whose present or participle must be learnt.
+func (v Verb) Irregular() bool {
+	return len(v.Forms) == 6 || v.Stem != "" || v.Participle != v.regularParticiple()
+}
+
+func (v Verb) regularParticiple() string {
+	stem := strings.TrimSuffix(strings.TrimSuffix(v.Infinitive, "n"), "e")
+	if needsE(stem) {
+		stem += "e"
+	}
+	for _, prefix := range []string{"be", "ver", "er", "ent", "zer", "ge", "miss"} {
+		// "geben" and "beten" are stems, not prefixes: a vowel must follow later.
+		if rest, ok := strings.CutPrefix(stem, prefix); ok && strings.ContainsAny(rest, "aeiouäöü") {
+			return stem + "t"
+		}
+	}
+	if strings.HasSuffix(v.Infinitive, "ieren") {
+		return stem + "t"
+	}
+	return "ge" + stem + "t"
+}

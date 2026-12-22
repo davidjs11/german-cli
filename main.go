@@ -13,12 +13,12 @@ import (
 
 const usage = `german                  open the app
 german lesson [number]  today's lesson, or any other
-german words [topic]    go straight to a word session
+german words [topic]    learn and review words
 german practice [de-en|en-de|both] [topic]
                         translate words, as much as you like
 german drill [name]     go straight to a grammar drill
 german sheet <name>     open a cheatsheet
-german verb <verb>      show a verb
+german word [word]      look up a word, in German or English
 `
 
 func main() {
@@ -118,14 +118,23 @@ func (a *App) open(args []string) error {
 			return fmt.Errorf("no cheatsheet %q; there are: %s", name, strings.Join(sheetNames(), ", "))
 		}
 		a.push(newSheetReader(i))
-	case "verb":
-		i := slices.IndexFunc(a.data.Verbs, func(v Verb) bool {
-			return normalize(v.Infinitive) == normalize(name)
+	case "word":
+		if name == "" {
+			a.push(newBrowser(a, ""))
+			return nil
+		}
+		i := slices.IndexFunc(a.data.Words, func(w Word) bool {
+			if normalize(w.German()) == normalize(name) || normalize(w.Text) == normalize(name) {
+				return true
+			}
+			return slices.ContainsFunc(strings.Split(w.English, " / "), func(e string) bool {
+				return normalizeEnglish(e) == normalizeEnglish(name)
+			})
 		})
 		if i < 0 {
-			return fmt.Errorf("%q is not in the verb list (data/verbs.txt)", name)
+			return fmt.Errorf("%q is not in the vocabulary", name)
 		}
-		a.push(newVerbReader(a.data, i))
+		a.push(&wordPage{data: a.data, words: a.data.Words, at: i})
 	default:
 		return fmt.Errorf("unknown command %q, see: german help", args[0])
 	}
