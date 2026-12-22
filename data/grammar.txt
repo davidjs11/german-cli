@@ -1,0 +1,156 @@
+# Questions of the grammar test.
+# "[id | Title | lesson id]" starts a topic; the last part says what to repeat after a
+# mistake and is either "lesson <id>" or "sheet <name>". Keep an id once it is in use.
+#
+# Format:  kind: prompt | hint | answer | why
+# Kinds are those of data/lessons/README (translate, order, gap, choose), and:
+#   fix     prompt is a German sentence with a mistake; the hint may say what it means
+#   change  the hint says what to do with the German sentence in the prompt
+# Make sure that only the listed answers are possible, in the hint if necessary.
+
+[sein | sein and haben | lesson sein]
+gap: Ich ___ sehr müde. | sein | bin | ich bin
+gap: Wo ___ ihr? | sein | seid | ihr seid
+choose: Anna und Paul ___ glücklich. | to be | sind, ist, seid | two people are "they": sie sind
+choose: ___ du müde? | to be | Bist, Bin, Ist | du bist
+gap: Meine Schwester ___ ein Auto. | haben | hat | er, sie and es hat
+gap: ___ du Zeit? | haben | Hast | du hast
+choose: Ihr ___ ein Handy. | to have | habt, haben, hat | ihr habt
+fix: Ich habe müde. | I am tired. | Ich bin müde | being tired takes sein, as in English
+fix: Er habt einen Hund. | He has a dog. | Er hat einen Hund | er hat, ihr habt
+translate: You are very tall. | to a friend | Du bist sehr groß | du bist
+change: Ich habe Zeit. | start with wir | Wir haben Zeit | wir haben
+change: Du bist jung. | say it formally, with Sie | Sie sind jung | formal Sie takes the same form as "they"
+
+[verbs | Verbs in the present | lesson verbs]
+gap: Ich ___ in Berlin. | wohnen | wohne | ich takes -e
+gap: Was ___ du? | trinken | trinkst | du takes -st
+gap: Ihr ___ gut. | spielen | spielt | ihr takes -t
+choose: Paul und Anna ___ Deutsch. | to learn | lernen, lernt, lerne | two people are "they", which takes -en
+choose: Du ___ viel. | to work | arbeitest, arbeitst, arbeiten | the stem ends in t, so add an e
+gap: Er ___ sehr schnell. | fahren | fährt | some verbs change a to ä for du and er
+gap: ___ du Deutsch? | sprechen | Sprichst | some verbs change e to i for du and er
+gap: Anna ___ ein Buch. | lesen | liest | some verbs change e to ie for du and er
+choose: Das Kind ___ einen Apfel. | to eat | isst, esst, essen | some verbs change e to i for du and er
+fix: Meine Mutter schlaft. | My mother is sleeping. | Meine Mutter schläft | some verbs change a to ä for du and er
+fix: Wir macht eine Pause. | We are taking a break. | Wir machen eine Pause | wir takes -en
+change: Ich sehe die Katze. | start with du | Du siehst die Katze | some verbs change e to ie for du and er
+translate: She is working today. | | Sie arbeitet heute / Heute arbeitet sie | the stem ends in t, so add an e
+
+[articles | der, die, das | lesson gender]
+choose: ___ Zeitung ist alt. | the | Die, Der, Das | nouns ending in -ung are die
+choose: ___ Mädchen ist jung. | the | Das, Die, Der | nouns ending in -chen are das
+choose: ___ Blume ist schön. | the | Die, Der, Das | most nouns ending in -e are die
+choose: Das Auto ist neu. ___ ist schnell. | it | Es, Er, Sie | das Auto becomes es
+choose: Der Kaffee ist kalt. ___ ist nicht gut. | it | Er, Es, Sie | der Kaffee becomes er
+choose: Wo ist die Tasche? - ___ ist hier. | it | Sie, Er, Es | die Tasche becomes sie
+gap: ___ Haus ist groß. | the | Das | das Haus
+gap: ___ Uhr ist teuer. | the | Die | die Uhr
+gap: ___ Schlüssel ist klein. | the | Der | der Schlüssel
+fix: Die Kind ist müde. | The child is tired. | Das Kind ist müde | das Kind
+fix: Der Wohnung ist teuer. | The apartment is expensive. | Die Wohnung ist teuer | nouns ending in -ung are die
+translate: The dog is big. | | Der Hund ist groß | der Hund
+
+[ein | ein and kein | lesson ein-kein]
+choose: Das ist ___ Lampe. | a · die Lampe | eine, ein | die nouns take eine
+gap: Das ist ___ Haus. | a · das Haus | ein | der and das nouns take ein
+gap: Das ist ___ Brücke. | a · die Brücke | eine | die nouns take eine
+choose: Das ist ___ Tisch. | not a · der Tisch | kein, keine, nicht | not a = kein, and der nouns add no ending here
+gap: Das ist ___ Schule. | not a · die Schule | keine | die nouns take keine
+gap: Das sind ___ Hunde. | those are not dogs | keine | the plural takes keine
+fix: Das ist ein Katze. | That is a cat. | Das ist eine Katze | die nouns take eine
+fix: Das sind eine Äpfel. | Those are apples. | Das sind Äpfel | ein has no plural
+fix: Das ist nicht ein Vogel. | That is not a bird. | Das ist kein Vogel | not a = kein
+change: Das ist eine Tasche. | say that it is not one | Das ist keine Tasche | put a k in front of eine
+change: Das ist ein Pferd. | say that it is not one | Das ist kein Pferd | put a k in front of ein
+translate: That is a book. | | Das ist ein Buch | der and das nouns take ein
+
+[accusative | The accusative | lesson haben]
+choose: Ich sehe ___ Mann. | the · der Mann | den, der, das | the man is the object: der becomes den
+gap: Wir kaufen ___ Tisch. | a · der Tisch | einen | the table is the object: ein becomes einen
+gap: Sie sucht ___ Tasche. | the · die Tasche | die | only der nouns change
+gap: Er hat ___ Computer. | no · der Computer | keinen | the computer is the object: kein becomes keinen
+choose: Ich trinke ___ Bier. | a · das Bier | ein, einen, eine | only der nouns change
+choose: ___ Hund sieht die Katze. | The dog sees the cat. | Der, Den, Das | the dog is the subject, so it stays der
+fix: Ich habe ein Bruder. | I have a brother. | Ich habe einen Bruder | der Bruder is the object: einen
+fix: Er kauft der Käse. | He is buying the cheese. | Er kauft den Käse | der Käse is the object: den
+fix: Wir haben einen Auto. | We have a car. | Wir haben ein Auto | only der nouns change, and it is das Auto
+change: Das ist ein Garten. | start with wir haben | Wir haben einen Garten | der Garten is now the object: einen
+change: Das ist der Brief. | start with ich lese | Ich lese den Brief | der Brief is now the object: den
+translate: I have an apple. | der Apfel | Ich habe einen Apfel | the apple is the object: einen
+translate: Do you see the train? | to a friend · der Zug | Siehst du den Zug | the train is the object: den
+
+[order | Word order | lesson order]
+order: Tomorrow I'm working. | start with morgen | Morgen arbeite ich | the verb comes second, the subject follows
+order: Today we are learning German. | start with heute | Heute lernen wir Deutsch | the verb comes second, the subject follows
+order: Are you coming tomorrow? | to a friend | Kommst du morgen | yes/no questions start with the verb
+order: Why are you learning German? | to a friend | Warum lernst du Deutsch | question word, verb, subject
+choose: Morgen ___ ins Kino. | we go | gehen wir, wir gehen | the verb comes second
+choose: Jetzt ___ müde. | I am | bin ich, ich bin | the verb comes second
+fix: Heute ich trinke Tee. | Today I'm drinking tea. | Heute trinke ich Tee / Ich trinke heute Tee | the verb comes second
+fix: Morgen wir spielen. | We are playing tomorrow. | Morgen spielen wir / Wir spielen morgen | the verb comes second
+change: Ich arbeite heute. | start with heute | Heute arbeite ich | the verb stays second, the subject moves behind it
+change: Wir gehen oft ins Kino. | start with oft | Oft gehen wir ins Kino | the verb stays second, the subject moves behind it
+change: Du trinkst Kaffee. | make it a question | Trinkst du Kaffee | yes/no questions start with the verb
+change: Anna wohnt hier. | make it a question | Wohnt Anna hier | yes/no questions start with the verb
+
+[questions | Asking questions | lesson names]
+choose: ___ heißt du? - Paul. | | Wie, Was, Wer | German asks how you are called: wie
+choose: ___ wohnst du? - In Berlin. | | Wo, Woher, Wohin | wo asks where something is
+choose: ___ kommst du? - Aus Spanien. | | Woher, Wo, Wann | woher asks where from
+choose: ___ ist das? - Das ist Anna. | | Wer, Wie, Wo | wer means who
+choose: ___ kommt der Zug? - Morgen. | | Wann, Wo, Wer | wann means when
+gap: ___ machst du? - Ich lese. | what | Was | wer is who, was is what
+gap: ___ lernst du Deutsch? | why | Warum / Wieso / Weshalb | warum means why
+gap: ___ gehst du? - Ins Kino. | where to | Wohin | wohin asks where to
+gap: Kommen ___ aus Berlin, Frau Klein? | you | Sie | say Sie to adults you call Frau or Herr
+fix: Wo du wohnst? | Where do you live? | Wo wohnst du | question word, verb, subject
+fix: Woher kommst Sie? | Where are you from? (formal) | Woher kommen Sie | formal Sie takes -en
+translate: Who are you? | to a friend | Wer bist du | wer means who
+translate: What is that? | | Was ist das | was means what
+change: Wie heißt du? | say it formally, with Sie | Wie heißen Sie | formal Sie takes -en
+
+[nicht | nicht or kein | lesson nicht]
+choose: Ich bin ___ müde. | not | nicht, kein, keine | müde is not a noun, so nicht
+choose: Wir haben ___ Zeit. | no · die Zeit | keine, nicht, kein | Zeit is a noun without an article, so keine
+choose: Das ist ___ meine Tasche. | not | nicht, keine, kein | the noun already has meine, so nicht
+gap: Er trinkt ___ Bier. | no · das Bier | kein | Bier is a noun without an article, so kein
+gap: Sie kommt heute ___. | not | nicht | nicht negates the whole sentence
+choose: Ich habe ___ Hund. | no · der Hund | keinen, kein, nicht | a der noun as object: keinen
+fix: Ich habe nicht Geld. | I have no money. | Ich habe kein Geld | Geld is a noun without an article, so kein
+fix: Ich nicht verstehe. | I don't understand. | Ich verstehe nicht | the verb comes second, nicht after it
+fix: Das ist kein gut. | That is not good. | Das ist nicht gut | gut is not a noun, so nicht
+change: Ich schlafe. | say that you don't | Ich schlafe nicht | a verb is negated with nicht
+change: Wir wohnen hier. | say that you don't | Wir wohnen nicht hier | nicht comes before the place
+change: Er isst Fleisch. | say that he doesn't | Er isst kein Fleisch | Fleisch is a noun without an article, so kein
+translate: I don't have time. | die Zeit | Ich habe keine Zeit | Zeit is a noun without an article, so keine
+
+[plurals | Plurals | sheet plurals]
+gap: Ich habe zwei ___. | der Hund | Hunde | der Hund, die Hunde
+gap: Das sind drei ___. | das Kind | Kinder | das Kind, die Kinder
+gap: Wir haben vier ___. | der Stuhl | Stühle | der Stuhl, die Stühle
+gap: Sie hat zwei ___. | die Schwester | Schwestern | most die nouns take -n or -en
+gap: Zwei ___, bitte. | das Ei | Eier | das Ei, die Eier
+choose: Da sind fünf ___. | das Auto | Autos, Auten, Auto | das Auto, die Autos
+choose: Er hat zwei ___. | die Tasche | Taschen, Tasche, Taschs | most die nouns take -n or -en
+choose: ___ Männer sind hier. | the · der Mann | Die, Der, Den | der, die and das all become die in the plural
+fix: Das Kinder spielen. | The children are playing. | Die Kinder spielen | der, die and das all become die in the plural
+fix: Ich kaufe drei Buch. | I'm buying three books. | Ich kaufe drei Bücher | das Buch, die Bücher
+change: Der Apfel ist gut. | put it in the plural | Die Äpfel sind gut | der Apfel, die Äpfel, and the verb changes too
+change: Das Haus ist alt. | put it in the plural | Die Häuser sind alt | das Haus, die Häuser, and the verb changes too
+translate: The women are here. | die Frau | Die Frauen sind hier | most die nouns take -n or -en
+
+[perfect | The perfect (past) | sheet perfect]
+gap: Ich ___ Deutsch gelernt. | haben or sein? | habe | most verbs take haben
+choose: Er ___ nach Berlin gefahren. | he went | ist, hat, sind | going somewhere takes sein
+choose: Wir ___ hier geblieben. | we stayed | sind, haben, ist | bleiben takes sein
+gap: Sie hat einen Brief ___. | schreiben | geschrieben | schreiben, geschrieben
+gap: Was hast du ___? | machen | gemacht | regular verbs: ge- and -t
+gap: Ich habe Kaffee ___. | trinken | getrunken | trinken, getrunken
+gap: Anna ist nicht ___. | kommen | gekommen | kommen, gekommen
+fix: Ich habe ins Kino gegangen. | I went to the cinema. | Ich bin ins Kino gegangen | going somewhere takes sein
+fix: Wir haben gespielt Tennis. | We played tennis. | Wir haben Tennis gespielt | the participle goes to the end
+order: I bought a book. | start with ich | Ich habe ein Buch gekauft | the participle goes to the end
+change: Ich lese ein Buch. | put it in the perfect | Ich habe ein Buch gelesen | lesen, gelesen
+change: Wir arbeiten viel. | put it in the perfect | Wir haben viel gearbeitet | arbeiten, gearbeitet
+translate: I slept well. | use the perfect | Ich habe gut geschlafen | schlafen, geschlafen

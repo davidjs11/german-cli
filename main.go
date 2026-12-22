@@ -15,8 +15,10 @@ import (
 const usage = `german                  open the app
 german lesson [number]  today's lesson, or any other
 german words [topic]    learn and review words
-german practice [de-en|en-de|both] [topic]
-                        translate words, as much as you like
+german test [de-en|en-de|both] [topic]
+                        a vocabulary test
+german test grammar [topic]
+                        a grammar test
 german drill [name]     go straight to a grammar drill
 german sheet <name>     open a cheatsheet
 german word [word]      look up a word, in German or English
@@ -67,7 +69,7 @@ func (a *App) open(args []string) error {
 		a.push(newGreeting(a.data))
 		return nil
 	}
-	if len(args) > 2 && (args[0] != "practice" || len(args) > 3) {
+	if len(args) > 2 && (args[0] != "test" && args[0] != "practice" || len(args) > 3) {
 		return fmt.Errorf("too many arguments, see: german help")
 	}
 	name := ""
@@ -90,12 +92,27 @@ func (a *App) open(args []string) error {
 			return fmt.Errorf("no topic %q; there are: %s", name, strings.Join(a.data.Topics, ", "))
 		}
 		a.startWords(name)
-	case "practice":
+	case "test", "practice": // practice is its former name
+		if name == "grammar" {
+			topic := testMix
+			if len(args) == 3 {
+				topic = strings.ToLower(args[2])
+				if _, ok := a.data.grammarTopic(topic); !ok {
+					ids := ""
+					for _, t := range a.data.Grammar {
+						ids += " " + t.ID
+					}
+					return fmt.Errorf("no grammar topic %q; there are:%s", topic, ids)
+				}
+			}
+			a.startTest(topic)
+			return nil
+		}
 		if name == "" {
 			name = bothWays
 		}
 		if practiceName(name) == "" {
-			return fmt.Errorf("no practice mode %q; there are: de-en, en-de, both", name)
+			return fmt.Errorf("no test %q; there are: de-en, en-de, both, grammar", name)
 		}
 		topic := ""
 		if len(args) == 3 {

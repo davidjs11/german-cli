@@ -2,8 +2,8 @@
 
 A small, colourful full-screen German trainer for the terminal.
 
-It has short daily lessons (A1), vocabulary with spaced repetition, translation
-practice, generated grammar drills, cheatsheets and pronunciation.
+It has short daily lessons (A1), vocabulary with spaced repetition, vocabulary
+and grammar tests, generated drills, cheatsheets and pronunciation.
 
 ## Getting started
 
@@ -16,8 +16,10 @@ shows the keys that work. You can also jump straight in:
 
     german lesson [number]  today's lesson, or any other
     german words [topic]    a word session
-    german practice [de-en|en-de|both] [topic]
-                            translate words
+    german test [de-en|en-de|both] [topic]
+                            a vocabulary test
+    german test grammar [topic]
+                            a grammar test
     german drill [name]     a grammar drill
     german sheet <name>     a cheatsheet
     german word [word]      look up a word, in German or English
@@ -43,10 +45,15 @@ later (1, 3, 7, 16, 35 days); if you miss it, it comes back tomorrow. Young word
 are asked German → English, older ones English → German. Each session adds five
 new words. Nouns are always shown with their article, coloured by gender.
 
-**Practice** is free translation, German → English, English → German or both, 15
-words at a time from any topic. Words you miss come up more often, and three right
-answers in a row count as mastered, tracked separately for each direction. It does
+**Vocabulary tests** are free translation, German → English, English → German or both, 15
+words at a time from any topic. Each answer is corrected at once. Words you miss come up more often, and three right
+answers in a row count as mastered, tracked separately for each direction. They do
 not affect the review schedule.
+
+**Grammar tests** ask 15 textbook-style questions, on everything or on one topic: fill the
+gap, choose, put in order, correct the mistake, change the sentence, translate. As in a
+real test there are no corrections until the end; then you see your score by topic, every
+mistake explained and what to repeat. New questions and those you missed come first.
 
 **Drills** are generated from the word and verb lists, ten questions at a time.
 Mistakes show the rule and are asked again at the end.
@@ -76,6 +83,8 @@ The tutor's instructions are in `data/tutor.txt`.
 Lessons are text files in `data/lessons/`; the format is described in the README
 there.
 
+The grammar test is in `data/grammar.txt`.
+
 For the rest, edit `data/words.txt`, `data/verbs.txt`, `data/examples.txt`,
 `data/messages.txt` or add a file to `data/sheets/`. Rebuild afterwards. The formats are described at the top of the files. `go test` catches
 duplicates and ambiguous translations.
@@ -88,7 +97,7 @@ Your progress lives in `~/.local/share/german/`, outside the repository:
 | Files | |
 |---|---|
 | `app.go`, `home.go`, `style.go` | window, main menu, colours and panels |
-| `lessons.go`, `practice.go`, `drills.go` | what gets asked |
+| `lessons.go`, `practice.go`, `grammar.go`, `drills.go` | what gets asked |
 | `session.go`, `answer.go` | asking questions and checking answers |
 | `progress.go` | saved progress and the review schedule |
 | `greeting.go` | the message shown when the app opens |

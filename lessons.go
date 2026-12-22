@@ -178,7 +178,7 @@ func (l *Lesson) parseExercise(kind, value string) error {
 func (e LessonExercise) check() error {
 	gaps := strings.Count(e.Prompt, "___")
 	switch e.Kind {
-	case "translate", "order":
+	case "translate", "order", "fix", "change":
 		if gaps > 0 {
 			return fmt.Errorf("%s takes no ___", e.Kind)
 		}
@@ -191,6 +191,14 @@ func (e LessonExercise) check() error {
 	}
 	if e.Prompt == "" || len(e.Answers) == 0 {
 		return fmt.Errorf("the prompt or the answer is missing")
+	}
+	if e.Kind == "change" && e.Hint == "" {
+		return fmt.Errorf("the hint must say what to change")
+	}
+	if (e.Kind == "fix" || e.Kind == "change") && slices.ContainsFunc(e.Answers, func(s string) bool {
+		return normalizeSentence(s) == normalizeSentence(e.Prompt)
+	}) {
+		return fmt.Errorf("the prompt is already the answer")
 	}
 	seen := map[string]bool{}
 	width := 0
@@ -237,6 +245,11 @@ func (l LessonExercise) build() exercise {
 	case "translate":
 		e.typos, e.Solution = true, l.Answers[0]
 		e.Hint = joinHints("in German?", l.Hint)
+	case "fix":
+		e.Solution = l.Answers[0]
+		e.Hint = joinHints("correct the mistake", l.Hint)
+	case "change":
+		e.Solution = l.Answers[0]
 	case "order":
 		e.typos, e.Solution = true, l.Answers[0]
 		parts := strings.Fields(punctuation.Replace(l.Answers[0]))

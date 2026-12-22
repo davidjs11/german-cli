@@ -129,7 +129,7 @@ func TestDrillSessions(t *testing.T) {
 func TestPractice(t *testing.T) {
 	for _, m := range practiceModes {
 		a := testApp(t, 80, 24)
-		if err := a.open([]string{"practice", m.key, "questions"}); err != nil {
+		if err := a.open([]string{"test", m.key, "questions"}); err != nil {
 			t.Fatal(err)
 		}
 		s := a.top().(*session)
@@ -208,7 +208,7 @@ func TestProgressShowsLessons(t *testing.T) {
 		a.progress.Lessons[a.data.Lessons[0].ID] = LessonRecord{Best: 90}
 		a.progress.Lessons[a.data.Lessons[1].ID] = LessonRecord{Best: 70}
 		a.progress.Lessons["tutor-x"] = LessonRecord{Best: 50}
-		got := press(t, a, "7")
+		got := press(t, a, "6")
 		want := []string{"2/10, 80% average", "1/1, 50% average"}
 		if h == minHeight {
 			want = []string{"3/11, 70% average", "still new"}

@@ -284,6 +284,7 @@ func (a *App) tutorInput(now time.Time) ([]byte, error) {
 		Mistakes []Mistake        `json:"mistakes"`
 		Lessons  []lesson         `json:"lessons"`
 		Drills   []string         `json:"available_drills"`
+		Tests    []string         `json:"available_grammar_tests"`
 		Topics   []string         `json:"available_topics"`
 		Known    []string         `json:"known_words"`
 		Learning []string         `json:"learning_words"`
@@ -299,6 +300,9 @@ func (a *App) tutorInput(now time.Time) ([]byte, error) {
 	}
 	for _, d := range drills {
 		in.Drills = append(in.Drills, d.Name)
+	}
+	for _, t := range a.data.Grammar {
+		in.Tests = append(in.Tests, t.Title)
 	}
 	for _, w := range a.data.Words {
 		switch a.progress.stage(w) {

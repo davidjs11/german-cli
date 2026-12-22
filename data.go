@@ -49,6 +49,7 @@ type Data struct {
 	Verbs    []Verb
 	Topics   []string
 	Lessons  []Lesson
+	Grammar  []GrammarTopic
 	Messages []Message
 	Examples map[string][]Example // by German word
 }
@@ -118,6 +119,9 @@ func loadData() (*Data, error) {
 		}
 	}
 	if d.Lessons, err = loadLessons(d.Words); err != nil {
+		return nil, err
+	}
+	if d.Grammar, err = loadGrammar(d.Lessons); err != nil {
 		return nil, err
 	}
 	if d.Examples, err = loadExamples(); err != nil {

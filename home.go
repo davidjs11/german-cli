@@ -17,7 +17,6 @@ const menuWidth = 24
 const (
 	secLessons = iota
 	secVocab
-	secPractice
 	secGrammar
 	secSheets
 	secTutor
@@ -25,10 +24,10 @@ const (
 	sections
 )
 
-var sectionNames = [sections]string{"Lessons", "Vocabulary", "Practice", "Grammar", "Cheatsheets", "Tutor", "Progress"}
+var sectionNames = [sections]string{"Lessons", "Vocabulary", "Grammar", "Cheatsheets", "Tutor", "Progress"}
 
 func (t theme) section(i int) color.Color {
-	return [sections]color.Color{t.der, t.green, t.yellow, t.orange, t.purple, t.cyan, t.die}[i]
+	return [sections]color.Color{t.der, t.green, t.orange, t.purple, t.cyan, t.die}[i]
 }
 
 // home is the main screen: sections on the left, their contents on the right.
@@ -84,7 +83,7 @@ func (h *home) update(a *App, msg tea.Msg) tea.Cmd {
 		*pos = 0
 	case "end", "G":
 		*pos = n - 1
-	case "1", "2", "3", "4", "5", "6", "7":
+	case "1", "2", "3", "4", "5", "6":
 		h.section, _ = strconv.Atoi(k)
 		h.section--
 		h.focus = false
@@ -113,6 +112,7 @@ func (h *home) rows(a *App) []row {
 		rows = append(rows, row{"learn & review", bold(t.orange, fmt.Sprintf("%d due", len(due))) +
 			fg(t.dim, " · ") + bold(t.green, fmt.Sprintf("%d new", min(len(fresh), newPerSession))),
 			func(a *App) tea.Cmd { return a.startWords("") }})
+		rows = append(rows, a.practiceRows()...)
 		for _, kind := range append([]string{"all words"}, wordTypes...) {
 			n, started := 0, 0
 			for _, w := range a.data.Words {
@@ -129,13 +129,21 @@ func (h *home) rows(a *App) []row {
 				return nil
 			}})
 		}
-	case secPractice:
-		rows = a.practiceRows()
 	case secGrammar:
-		rows = append(rows, row{"mix", fg(t.dim, "a bit of everything"),
-			func(a *App) tea.Cmd { return a.startDrill("mix") }})
+		n := 0
+		for _, topic := range a.data.Grammar {
+			n += len(topic.Questions)
+		}
+		rows = append(rows, row{"test everything", fg(t.dim, fmt.Sprintf("%d of %d questions", questionsPerTest, n)),
+			func(a *App) tea.Cmd { return a.startTest(testMix) }},
+			row{"test by topic", fg(t.dim, "accusative, word order ..."), func(a *App) tea.Cmd {
+				a.push(&picker{section: secGrammar, name: "test", text: "Test, which topic?", rows: (*App).testRows})
+				return nil
+			}},
+			row{"drill mix", fg(t.dim, "a bit of everything"),
+				func(a *App) tea.Cmd { return a.startDrill("mix") }})
 		for _, d := range drills {
-			rows = append(rows, row{d.Name, fg(t.dim, d.Desc),
+			rows = append(rows, row{"drill " + d.Name, fg(t.dim, d.Desc),
 				func(a *App) tea.Cmd { return a.startDrill(d.Name) }})
 		}
 	case secTutor:
@@ -245,7 +253,12 @@ func (a *App) statsView(height int) string {
 	for _, st := range stages {
 		vocab = append(vocab, line(st, count[st], total, strconv.Itoa(count[st]), t.stage(st), t.stage(st)))
 	}
-	grammar := []string{bold(t.orange, "Grammar, right first time")}
+	right, n := a.testStats()
+	value := "not tried"
+	if n > 0 {
+		value = fmt.Sprintf("%d%% of %d", 100*right/n, n)
+	}
+	grammar := []string{bold(t.orange, "Grammar, right first time"), line("tests", right, n, value, t.orange, t.green)}
 	for _, d := range drills {
 		tally := a.progress.Drills[d.Name]
 		n := tally.Right + tally.Wrong
@@ -263,6 +276,8 @@ func (a *App) statsView(height int) string {
 		gap = "\n"
 	}
 	if lines > height { // the smallest window: lessons on one line, new words in the title
+		// and the vocabulary tests right below the words
+		practice = practice[1:]
 		course = []string{lessons("Lessons", slices.Concat(a.data.Lessons, personal))}
 		vocab = append([]string{vocab[0] + fg(t.dim, fmt.Sprintf(", %d words still new", count["new"]))}, vocab[2:]...)
 	}

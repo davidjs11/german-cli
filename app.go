@@ -87,8 +87,11 @@ func (a *App) listen() tea.Cmd {
 	}
 	text := s.speech()
 	if text == "" {
-		if _, ok := s.(*session); ok {
+		if s, ok := s.(*session); ok {
 			a.notice = "Answer first, then you can listen to it."
+			if s.exam {
+				a.notice = "There is no listening in a test."
+			}
 		}
 		return nil
 	}

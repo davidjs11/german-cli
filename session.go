@@ -34,6 +34,11 @@ type exercise struct {
 	remove   func() tea.Cmd // deletes a wrong generated exercise; may be nil
 }
 
+type result struct {
+	answer string
+	right  bool
+}
+
 type phase int
 
 const (
@@ -46,6 +51,7 @@ const (
 // session runs through exercises. Missed ones come back at the end until right.
 type session struct {
 	name    string
+	exam    bool // no corrections until the end, no repeats
 	section int
 	again   func(a *App) tea.Cmd
 	finish  func(a *App) string // optional; returns a line for the summary
@@ -59,6 +65,7 @@ type session struct {
 	planned int // exercises before repeats; only these are graded
 	right   int
 	missed  []exercise
+	results []result // of a test, by question
 
 	input  textinput.Model
 	choice int
@@ -97,7 +104,7 @@ func (a *App) studyWords(name string, words []Word) tea.Cmd {
 	due = due[:min(len(due), maxReviews)]
 	fresh = fresh[:min(len(fresh), newPerSession)]
 	if len(due)+len(fresh) == 0 {
-		a.notice = "Nothing to review here today. Try Practice instead."
+		a.notice = "Nothing to review here today. Try a test instead."
 		return nil
 	}
 	s := &session{name: name, section: secVocab, fresh: fresh,
@@ -270,6 +277,9 @@ func (s *session) update(a *App, msg tea.Msg) tea.Cmd {
 func (s *session) answer(a *App, text string) tea.Cmd {
 	e := s.queue[s.at]
 	right, close := match(e.norm(text), e.accepted)
+	if s.exam {
+		close = false // a test gives no second tries
+	}
 	// In grammar a wrong letter is usually the mistake itself, not a typo.
 	at := e.attempt(text)
 	at.Right, at.Repeat = right, s.at >= s.planned
@@ -281,6 +291,18 @@ func (s *session) answer(a *App, text string) tea.Cmd {
 	}
 	if cmd := a.record(at); cmd != nil {
 		return cmd
+	}
+	if s.exam {
+		s.results = append(s.results, result{at.Answer, right})
+		if right {
+			s.right++
+		}
+		if len(s.results) < len(s.queue) {
+			return s.next(a)
+		}
+		a.pop()
+		a.push(newTestResult(a, s))
+		return nil
 	}
 	s.good, s.phase = right, answered
 	if !right {

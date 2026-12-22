@@ -85,7 +85,7 @@ func practiceWeight(r Record) int {
 
 // startPractice opens a round of translations from a topic ("" for all).
 func (a *App) startPractice(mode, topic string) tea.Cmd {
-	s := &session{name: practiceName(mode), section: secPractice,
+	s := &session{name: "test " + practiceName(mode), section: secVocab,
 		again: func(a *App) tea.Cmd { return a.startPractice(mode, topic) }}
 	if topic != "" {
 		s.name += " · " + topic
@@ -113,51 +113,21 @@ func (a *App) startPractice(mode, topic string) tea.Cmd {
 	return s.start(a)
 }
 
-// topicPicker chooses what to practise once the direction is known.
-type topicPicker struct {
-	mode   string
-	cursor int
-}
-
-func (p *topicPicker) title() string { return "practice · " + practiceName(p.mode) }
-
-func (p *topicPicker) help() string { return "↑↓ move  enter start  esc back" }
-
-func (p *topicPicker) update(a *App, msg tea.Msg) tea.Cmd {
-	key, ok := msg.(tea.KeyPressMsg)
-	if !ok {
-		return nil
-	}
-	n := len(a.data.Topics) + 1
-	switch key.String() {
-	case "up", "k":
-		p.cursor = (p.cursor + n - 1) % n
-	case "down", "j":
-		p.cursor = (p.cursor + 1) % n
-	case "esc", "left", "h", "q":
-		return a.pop()
-	case "enter", "right", "l":
-		topic := ""
-		if p.cursor > 0 {
-			topic = a.data.Topics[p.cursor-1]
-		}
-		return a.startPractice(p.mode, topic)
-	}
-	return nil
-}
-
-func (p *topicPicker) view(a *App, w, h int) string {
-	t := a.theme
-	var rows []row
-	for _, topic := range append([]string{""}, a.data.Topics...) {
-		name := topic
-		if topic == "" {
-			name = "everything"
-		}
-		rows = append(rows, row{label: name, detail: a.masteryBar(a.data.In(topic), p.mode, 20)})
-	}
-	c := t.section(secPractice)
-	return box(practiceName(p.mode)+", which words?", list(rows, p.cursor, true, h-2, c), w, h, c)
+// topicPicker chooses which words to test once the direction is known.
+func topicPicker(mode string) *picker {
+	return &picker{section: secVocab, name: "test " + practiceName(mode),
+		text: practiceName(mode) + ", which words?", rows: func(a *App) []row {
+			var rows []row
+			for _, topic := range append([]string{""}, a.data.Topics...) {
+				name := topic
+				if topic == "" {
+					name = "everything"
+				}
+				rows = append(rows, row{name, a.masteryBar(a.data.In(topic), mode, 20),
+					func(a *App) tea.Cmd { return a.startPractice(mode, topic) }})
+			}
+			return rows
+		}}
 }
 
 func (a *App) masteryBar(words []Word, mode string, width int) string {
@@ -169,19 +139,19 @@ func (a *App) masteryBar(words []Word, mode string, width int) string {
 func (a *App) practiceRows() []row {
 	var rows []row
 	for _, m := range practiceModes {
-		rows = append(rows, row{m.name, a.masteryBar(a.data.Words, m.key, 14) + fg(a.theme.dim, " mastered"),
+		rows = append(rows, row{"test " + m.name, a.masteryBar(a.data.Words, m.key, 14),
 			func(a *App) tea.Cmd {
-				a.push(&topicPicker{mode: m.key})
+				a.push(topicPicker(m.key))
 				return nil
 			}})
 	}
 	return rows
 }
 
-// practiceStats is the practice part of the progress page.
+// practiceStats is the vocabulary test part of the progress page.
 func (a *App) practiceStats(width int) []string {
 	t := a.theme
-	out := []string{bold(t.yellow, "Practice, words mastered")}
+	out := []string{bold(t.yellow, "Vocabulary tests, words mastered")}
 	for _, m := range practiceModes[:2] {
 		right, asked := 0, 0
 		for _, r := range a.progress.Practice[m.key] {

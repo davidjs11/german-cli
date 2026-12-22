@@ -81,7 +81,7 @@ func TestTutor(t *testing.T) {
 		sent = string(in)
 		return []byte(strings.Replace(sampleReview, "LONG", strings.Repeat("Some *long* text. ", 60), 1)), nil
 	}
-	if got := press(t, a, "6", "enter", "enter"); !strings.Contains(got, "Answer 30 more") {
+	if got := press(t, a, "5", "enter", "enter"); !strings.Contains(got, "Answer 30 more") {
 		t.Errorf("too early for a review:\n%s", got)
 	}
 	fillHistory(a)
@@ -208,6 +208,6 @@ func TestTutorFailure(t *testing.T) {
 		if a.tutor.busy || a.tutor.failure == "" || len(a.tutor.Reviews) != 0 {
 			t.Errorf("%q: busy %v, failure %q", answer, a.tutor.busy, a.tutor.failure)
 		}
-		press(t, a, "6")
+		press(t, a, "5")
 	}
 }
