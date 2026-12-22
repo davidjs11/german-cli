@@ -33,6 +33,11 @@ you finish one, its words join your reviews.
 your progress, or search with `/`. Each word has a page with its meaning, forms and
 examples. Press `s` to study the words you filtered.
 
+**Search** with `/`, also from the main screen.
+
+Press `w` anywhere (`ctrl+w` while typing) to look up any word on
+WordReference. The result opens in your browser.
+
 **Learn & review** uses spaced repetition: each time you remember a word it comes back
 later (1, 3, 7, 16, 35 days); if you miss it, it comes back tomorrow. Young words
 are asked German → English, older ones English → German. Each session adds five
@@ -80,6 +85,7 @@ repository.
 | `progress.go` | saved progress and the review schedule |
 | `greeting.go` | the message shown when the app opens |
 | `vocab.go`, `verbs.go` | word list, word pages, conjugation |
+| `lookup.go` | WordReference |
 | `reader.go` | cheatsheets |
 | `voice.go` | pronunciation |
 | `data.go`, `data/` | the learning material, built into the program |

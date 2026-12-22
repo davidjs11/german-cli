@@ -159,7 +159,16 @@ func (b *browser) apply(a *App) {
 	b.cursor = max(0, min(b.cursor, len(b.words)-1))
 }
 
+func (b *browser) query() string { return strings.TrimSpace(b.search.Value()) }
+
+func (b *browser) startSearch() tea.Cmd {
+	b.searching, b.onFilters = true, false
+	return b.search.Focus()
+}
+
 func (b *browser) title() string { return "vocabulary" }
+
+func (b *browser) focus() tea.Cmd { return b.search.Focus() }
 
 func (b *browser) typing() bool { return b.searching }
 
@@ -170,11 +179,11 @@ func (b *browser) help() string {
 	case b.onFilters:
 		return "↑↓ choose filter  ←→ change  tab to the words  esc back"
 	}
-	return "enter open  p listen  s study these  tab filters  / search  esc back"
+	return "enter open  p listen  s study  tab filters  / search  esc back"
 }
 
 func (b *browser) speech() string {
-	if len(b.words) == 0 {
+	if b.cursor >= len(b.words) {
 		return ""
 	}
 	return b.words[b.cursor].German()
@@ -187,6 +196,7 @@ func (b *browser) update(a *App, msg tea.Msg) tea.Cmd {
 		switch key {
 		case "esc":
 			b.search.Reset()
+			b.cursor = 0
 			fallthrough
 		case "enter", "down":
 			b.searching = false
@@ -195,7 +205,11 @@ func (b *browser) update(a *App, msg tea.Msg) tea.Cmd {
 			return nil
 		}
 		var cmd tea.Cmd
+		before := b.query()
 		b.search, cmd = b.search.Update(msg)
+		if b.query() != before {
+			b.cursor = 0
+		}
 		b.apply(a)
 		return cmd
 	}
@@ -209,8 +223,7 @@ func (b *browser) update(a *App, msg tea.Msg) tea.Cmd {
 		b.onFilters = !b.onFilters
 		return nil
 	case "/":
-		b.searching, b.onFilters = true, false
-		return b.search.Focus()
+		return b.startSearch()
 	}
 	if b.onFilters {
 		f := &b.filters[b.filter]
@@ -336,7 +349,7 @@ func (p *wordPage) word() Word { return p.words[p.at] }
 func (p *wordPage) title() string { return "vocabulary · " + p.word().German() }
 
 func (p *wordPage) help() string {
-	return "↑↓ pick a line  p listen  ←→ previous/next word  esc back"
+	return "↑↓ pick a line  p listen  ←→ other words  esc back"
 }
 
 func (p *wordPage) speech() string { return p.say()[p.line] }

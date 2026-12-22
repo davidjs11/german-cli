@@ -92,10 +92,7 @@ func (g *greeting) view(a *App, w, h int) string {
 	body := centered(width-4, append(lines, "")...)
 	window := box(title, body, width, strings.Count(body, "\n")+3, c)
 
-	return lipgloss.NewCompositor(
-		lipgloss.NewLayer(a.stack[0].view(a, w, h)),
-		lipgloss.NewLayer(window).X((w-width)/2).Y(max(0, (h-lipgloss.Height(window))/2)).Z(1),
-	).Render()
+	return overlay(a.stack[0].view(a, w, h), window, w, h)
 }
 
 // speech reads song titles and jokes; tips are in English.

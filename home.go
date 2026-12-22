@@ -46,9 +46,9 @@ func (h *home) title() string { return "" }
 
 func (h *home) help() string {
 	if h.focus {
-		return "↑↓ move  enter open  ← back  q quit"
+		return "↑↓ move  enter open  ← back  / search  q quit"
 	}
-	return "↑↓ move  enter select  q quit"
+	return "↑↓ move  enter select  / search  q quit"
 }
 
 func (h *home) update(a *App, msg tea.Msg) tea.Cmd {
@@ -64,6 +64,10 @@ func (h *home) update(a *App, msg tea.Msg) tea.Cmd {
 	switch k := key.String(); k {
 	case "q":
 		return tea.Quit
+	case "/":
+		b := newBrowser(a, "")
+		a.push(b)
+		return b.startSearch()
 	case "up", "k":
 		*pos = (*pos + n - 1) % n
 	case "down", "j":

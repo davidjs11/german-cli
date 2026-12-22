@@ -384,3 +384,55 @@ func TestVocabularyFilters(t *testing.T) {
 		t.Error("s should study the filtered words")
 	}
 }
+
+func TestLookupBoxOpensEverywhere(t *testing.T) {
+	const opening = "Opening WordReference"
+	a := testApp(t, minWidth, minHeight)
+	for _, args := range [][]string{nil, {"lesson"}, {"words"}, {"drill", "gender"}, {"sheet", "cases"}, {"word"}, {"word", "Hund"}} {
+		if err := a.open(args); err != nil {
+			t.Fatal(err)
+		}
+		before := a.top()
+		if got := press(t, a, "w", "wow", "tab"); !strings.Contains(got, "wow") || !strings.Contains(got, "English → German") {
+			t.Errorf("%v: no box:\n%s", args, got)
+		}
+		if got := press(t, a, "enter"); !strings.Contains(got, opening) || a.top() != before {
+			t.Errorf("%v: enter should look it up and return to the screen:\n%s", args, got)
+		}
+		if got := press(t, a, "w", "esc"); strings.Contains(got, opening) || a.top() != before {
+			t.Errorf("%v: esc should only close the box", args)
+		}
+	}
+	a.startPractice(enDe, "food")
+	s := a.top().(*session)
+	press(t, a, "w") // a letter while typing
+	ctrlW := tea.KeyPressMsg{Code: 'w', Mod: tea.ModCtrl}
+	a.Update(ctrlW)
+	a.Update(ctrlW) // only one box at a time
+	press(t, a, "x", "esc", "e")
+	if a.top() != s || s.input.Value() != "we" {
+		t.Errorf("the answer became %q", s.input.Value())
+	}
+}
+
+func TestLookupURL(t *testing.T) {
+	for word, want := range map[string]string{
+		"": "https://www.wordreference.com/deen/", "schön & gut?": "https://www.wordreference.com/deen/sch%C3%B6n%20&%20gut%3F",
+	} {
+		if got := lookupURL("deen", word); got != want {
+			t.Errorf("%q: %s", word, got)
+		}
+	}
+}
+
+func TestSearchFromTheMainScreen(t *testing.T) {
+	a := testApp(t, minWidth, minHeight)
+	press(t, a, "/", "hund", "enter")
+	if b := a.top().(*browser); len(b.words) != 1 || b.speech() != "der Hund" {
+		t.Errorf("found %d words", len(b.words))
+	}
+	press(t, a, "/", "esc")
+	if b := a.top().(*browser); len(b.words) != len(a.data.Words) || b.cursor != 0 {
+		t.Error("esc should clear the search")
+	}
+}

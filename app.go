@@ -98,6 +98,11 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.BackgroundColorMsg:
 		a.theme = newTheme(msg.IsDark())
 		return a, nil
+	case openedMsg:
+		if msg.err != nil {
+			a.notice = "Couldn't open a browser. The address is " + msg.link
+		}
+		return a, nil
 	case spokenMsg:
 		if msg.gen == a.voice.gen {
 			a.voice.busy = false
@@ -113,6 +118,9 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		if k := msg.String(); k == "ctrl+p" || (k == "p" && !a.typing()) {
 			return a, a.listen()
+		}
+		if k := msg.String(); k == "ctrl+w" || (k == "w" && !a.typing()) {
+			return a, a.openLookup()
 		}
 	}
 	return a, a.top().update(a, msg)
@@ -165,7 +173,18 @@ func (a *App) footer() string {
 	if a.notice != "" {
 		line += bar.Foreground(t.orange).Bold(true).Render(a.notice)
 	} else {
-		for pair := range strings.SplitSeq(a.top().help(), "  ") {
+		// The dictionary works everywhere; mention it wherever there is room.
+		help, extra := a.top().help(), "  w wordreference"
+		if a.typing() {
+			extra = "  ctrl+w wordreference"
+		}
+		if _, open := a.top().(*lookupBox); open {
+			extra = ""
+		}
+		if n := lipgloss.Width(help+extra) + strings.Count(help+extra, "  ") + 1; n <= a.w {
+			help += extra
+		}
+		for pair := range strings.SplitSeq(help, "  ") {
 			key, action, _ := strings.Cut(pair, " ")
 			line += bar.Foreground(t.cyan).Bold(true).Render(key) +
 				bar.Foreground(t.dim).Render(" "+action+"   ")

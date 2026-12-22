@@ -453,3 +453,5 @@ func centered(w int, blocks ...string) string {
 }
 
 func (s *session) typing() bool { return s.phase == asking && len(s.queue[s.at].Choices) == 0 }
+
+func (s *session) focus() tea.Cmd { return s.input.Focus() }
