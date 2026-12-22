@@ -406,9 +406,9 @@ func TestLookupBoxOpensEverywhere(t *testing.T) {
 	a.startPractice(enDe, "food")
 	s := a.top().(*session)
 	press(t, a, "w") // a letter while typing
-	ctrlW := tea.KeyPressMsg{Code: 'w', Mod: tea.ModCtrl}
-	a.Update(ctrlW)
-	a.Update(ctrlW) // only one box at a time
+	ctrlL := tea.KeyPressMsg{Code: 'l', Mod: tea.ModCtrl}
+	a.Update(ctrlL)
+	a.Update(ctrlL) // only one box at a time
 	press(t, a, "x", "esc", "e")
 	if a.top() != s || s.input.Value() != "we" {
 		t.Errorf("the answer became %q", s.input.Value())
@@ -434,5 +434,46 @@ func TestSearchFromTheMainScreen(t *testing.T) {
 	press(t, a, "/", "esc")
 	if b := a.top().(*browser); len(b.words) != len(a.data.Words) || b.cursor != 0 {
 		t.Error("esc should clear the search")
+	}
+}
+
+func TestWindowsDoNotMoveTheScreenBelow(t *testing.T) {
+	for _, width := range []int{80, 100, 151} {
+		for _, args := range [][]string{{"practice", "en-de", "food"}, {"words"}, {"word"}, {"sheet", "cases"}} {
+			a := testApp(t, width, 40)
+			if err := a.open(args); err != nil {
+				t.Fatal(err)
+			}
+			before := strings.Split(press(t, a), "\n")
+			a.openLookup()
+			after := strings.Split(press(t, a), "\n")
+			for y := 1; y < 12; y++ { // above the window
+				if before[y] != after[y] {
+					t.Errorf("%v at width %d, line %d moved:\n%s\n%s", args, width, y, before[y], after[y])
+					break
+				}
+			}
+		}
+	}
+}
+
+func TestCtrlWDeletesAWord(t *testing.T) {
+	a := testApp(t, 80, 24)
+	a.startPractice(enDe, "food")
+	s := a.top().(*session)
+	press(t, a, "der Apfel")
+	a.Update(tea.KeyPressMsg{Code: 'w', Mod: tea.ModCtrl})
+	if a.top() != s || s.input.Value() != "der " {
+		t.Errorf("the answer became %q", s.input.Value())
+	}
+	a.Update(tea.KeyPressMsg{Code: 'l', Mod: tea.ModCtrl})
+	l, ok := a.top().(*lookupBox)
+	if !ok {
+		t.Fatal("ctrl+l should open the lookup box")
+	}
+	press(t, a, "guten Tag")
+	a.Update(tea.KeyPressMsg{Code: 'w', Mod: tea.ModCtrl})
+	if l.input.Value() != "guten " {
+		t.Errorf("the lookup became %q", l.input.Value())
 	}
 }

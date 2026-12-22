@@ -35,7 +35,7 @@ examples. Press `s` to study the words you filtered.
 
 **Search** with `/`, also from the main screen.
 
-Press `w` anywhere (`ctrl+w` while typing) to look up any word on
+Press `w` anywhere (`ctrl+l` while typing) to look up any word on
 WordReference. The result opens in your browser.
 
 **Learn & review** uses spaced repetition: each time you remember a word it comes back

@@ -119,7 +119,7 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		if k := msg.String(); k == "ctrl+p" || (k == "p" && !a.typing()) {
 			return a, a.listen()
 		}
-		if k := msg.String(); k == "ctrl+w" || (k == "w" && !a.typing()) {
+		if k := msg.String(); k == "ctrl+l" || (k == "w" && !a.typing()) {
 			return a, a.openLookup()
 		}
 	}
@@ -176,7 +176,7 @@ func (a *App) footer() string {
 		// The dictionary works everywhere; mention it wherever there is room.
 		help, extra := a.top().help(), "  w wordreference"
 		if a.typing() {
-			extra = "  ctrl+w wordreference"
+			extra = "  ctrl+l wordreference"
 		}
 		if _, open := a.top().(*lookupBox); open {
 			extra = ""

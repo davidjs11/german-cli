@@ -132,8 +132,11 @@ func (t theme) sheet(s string) string {
 // overlay puts a window in the middle of a screen of w by h cells.
 func overlay(screen, window string, w, h int) string {
 	x, y := (w-lipgloss.Width(window))/2, (h-lipgloss.Height(window))/2
-	return lipgloss.NewCompositor(
+	out := lipgloss.NewCompositor(
 		lipgloss.NewLayer(screen),
 		lipgloss.NewLayer(window).X(max(0, x)).Y(max(0, y)).Z(1),
 	).Render()
+	// The compositor drops trailing blanks; without them the screen would be
+	// centred anew and move.
+	return lipgloss.NewStyle().Width(w).Render(out)
 }
