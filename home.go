@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"image/color"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -19,14 +20,15 @@ const (
 	secPractice
 	secGrammar
 	secSheets
+	secTutor
 	secProgress
 	sections
 )
 
-var sectionNames = [sections]string{"Lessons", "Vocabulary", "Practice", "Grammar", "Cheatsheets", "Progress"}
+var sectionNames = [sections]string{"Lessons", "Vocabulary", "Practice", "Grammar", "Cheatsheets", "Tutor", "Progress"}
 
 func (t theme) section(i int) color.Color {
-	return [sections]color.Color{t.der, t.green, t.yellow, t.orange, t.purple, t.die}[i]
+	return [sections]color.Color{t.der, t.green, t.yellow, t.orange, t.purple, t.cyan, t.die}[i]
 }
 
 // home is the main screen: sections on the left, their contents on the right.
@@ -34,6 +36,7 @@ type home struct {
 	section int
 	focus   bool // the right-hand list has the keyboard
 	cursor  [sections]int
+	warned  bool // about quitting while the tutor is busy
 }
 
 // row is one line of a right-hand list.
@@ -63,6 +66,11 @@ func (h *home) update(a *App, msg tea.Msg) tea.Cmd {
 	}
 	switch k := key.String(); k {
 	case "q":
+		if a.tutor.busy && !h.warned {
+			h.warned = true
+			a.notice = "Claude is still writing your review. Press q again to quit without it."
+			return nil
+		}
 		return tea.Quit
 	case "/":
 		b := newBrowser(a, "")
@@ -76,7 +84,7 @@ func (h *home) update(a *App, msg tea.Msg) tea.Cmd {
 		*pos = 0
 	case "end", "G":
 		*pos = n - 1
-	case "1", "2", "3", "4", "5", "6":
+	case "1", "2", "3", "4", "5", "6", "7":
 		h.section, _ = strconv.Atoi(k)
 		h.section--
 		h.focus = false
@@ -130,6 +138,8 @@ func (h *home) rows(a *App) []row {
 			rows = append(rows, row{d.Name, fg(t.dim, d.Desc),
 				func(a *App) tea.Cmd { return a.startDrill(d.Name) }})
 		}
+	case secTutor:
+		rows = a.tutorRows()
 	case secSheets:
 		for i, name := range sheetNames() {
 			title, _, _ := readSheet(name)
@@ -218,18 +228,24 @@ func (a *App) statsView(height int) string {
 	line := func(name string, part, total int, value string, from, to color.Color) string {
 		return fmt.Sprintf("%-11s", name) + t.meter(part, total, width, from, to) + " " + fg(t.dim, value)
 	}
-	out := []string{bold(t.green, "Vocabulary")}
+	lessons := func(name string, ls []Lesson) string {
+		done, average := a.progress.lessonScore(ls)
+		value := fmt.Sprintf("%d/%d", done, len(ls))
+		if done > 0 {
+			value += fmt.Sprintf(", %d%% average", average)
+		}
+		return line(name, done, len(ls), value, t.section(secLessons), t.green)
+	}
+	personal := a.personalLessons()
+	course := []string{bold(t.section(secLessons), "Lessons finished"), lessons("course", a.data.Lessons)}
+	if len(personal) > 0 {
+		course = append(course, lessons("tutor", personal))
+	}
+	vocab := []string{bold(t.green, "Vocabulary")}
 	for _, st := range stages {
-		out = append(out, line(st, count[st], total, strconv.Itoa(count[st]), t.stage(st), t.stage(st)))
+		vocab = append(vocab, line(st, count[st], total, strconv.Itoa(count[st]), t.stage(st), t.stage(st)))
 	}
-	gap := []string{""}
-	if height < 16 {
-		gap = nil // the smallest window has no room for blank lines
-	}
-	out = append(out, gap...)
-	out = append(out, a.practiceStats(width)...)
-	out = append(out, gap...)
-	out = append(out, bold(t.orange, "Grammar, right first time"))
+	grammar := []string{bold(t.orange, "Grammar, right first time")}
 	for _, d := range drills {
 		tally := a.progress.Drills[d.Name]
 		n := tally.Right + tally.Wrong
@@ -237,7 +253,22 @@ func (a *App) statsView(height int) string {
 		if n > 0 {
 			value = fmt.Sprintf("%d%% of %d", 100*tally.Right/n, n)
 		}
-		out = append(out, line(d.Name, tally.Right, n, value, t.orange, t.green))
+		grammar = append(grammar, line(d.Name, tally.Right, n, value, t.orange, t.green))
 	}
-	return strings.Join(out, "\n")
+	practice := a.practiceStats(width)
+
+	lines := len(course) + len(vocab) + len(practice) + len(grammar)
+	gap := "\n\n"
+	if lines+3 > height {
+		gap = "\n"
+	}
+	if lines > height { // the smallest window: lessons on one line, new words in the title
+		course = []string{lessons("Lessons", slices.Concat(a.data.Lessons, personal))}
+		vocab = append([]string{vocab[0] + fg(t.dim, fmt.Sprintf(", %d words still new", count["new"]))}, vocab[2:]...)
+	}
+	var out []string
+	for _, part := range [][]string{course, vocab, practice, grammar} {
+		out = append(out, strings.Join(part, "\n"))
+	}
+	return strings.Join(out, gap)
 }

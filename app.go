@@ -31,6 +31,8 @@ type App struct {
 	theme    theme
 	stack    []screen
 	voice    *Voice
+	history  *History
+	tutor    *Tutor
 	w, h     int
 	notice   string // one-off message in the footer
 	err      error  // reported after leaving the full-screen view
@@ -42,7 +44,12 @@ func newApp(d *Data, p *Progress) *App {
 		cache = os.TempDir()
 	}
 	voice := &Voice{dir: filepath.Join(filepath.Dir(p.path), "voice"), cache: filepath.Join(cache, "german")}
-	return &App{voice: voice, data: d, progress: p, theme: newTheme(true), stack: []screen{&home{}}}
+	dir := filepath.Dir(p.path)
+	return &App{
+		history: &History{path: filepath.Join(dir, "history.jsonl")},
+		tutor:   &Tutor{path: filepath.Join(dir, "tutor.json"), ask: askClaude},
+		voice:   voice, data: d, progress: p, theme: newTheme(true), stack: []screen{&home{}},
+	}
 }
 
 func (a *App) top() screen { return a.stack[len(a.stack)-1] }
@@ -98,6 +105,8 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.BackgroundColorMsg:
 		a.theme = newTheme(msg.IsDark())
 		return a, nil
+	case reviewMsg:
+		return a, a.receiveReview(msg)
 	case openedMsg:
 		if msg.err != nil {
 			a.notice = "Couldn't open a browser. The address is " + msg.link
@@ -156,12 +165,17 @@ func (a *App) header() string {
 	left := bar.Render(" ") + stripe("#000000") + stripe("#DD0000") + stripe("#FFCC00") +
 		bar.Bold(true).Render("  Deutsch") + bar.Foreground(t.dim).Render("  "+a.top().title())
 	right := ""
+	if a.tutor.busy {
+		right = bar.Foreground(t.orange).Render(" tutor is writing ")
+	} else if a.tutor.unread() {
+		right = bar.Foreground(t.green).Bold(true).Render(" ● review ready ")
+	}
 	if a.voice.busy {
 		speed := " ♪ "
 		if a.voice.slow {
 			speed = " ♪ slowly "
 		}
-		right = bar.Foreground(t.yellow).Bold(true).Render(speed)
+		right += bar.Foreground(t.yellow).Bold(true).Render(speed)
 	}
 	return left + bar.Render(strings.Repeat(" ", max(0, a.w-lipgloss.Width(left+right)))) + right
 }

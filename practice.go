@@ -106,9 +106,9 @@ func (a *App) startPractice(mode, topic string) tea.Cmd {
 		}
 		w := pool[i]
 		pool = append(pool[:i], pool[i+1:]...)
-		s.queue = append(s.queue, wordExercise(w, dir == enDe, func(right bool) {
-			a.progress.CountPractice(dir, w.German(), right)
-		}))
+		e := wordExercise(w, dir == enDe, func(right bool) { a.progress.CountPractice(dir, w.German(), right) })
+		e.from = "practice/" + dir
+		s.queue = append(s.queue, e)
 	}
 	return s.start(a)
 }

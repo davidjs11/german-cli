@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"image/color"
 	"math/rand/v2"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -22,6 +23,7 @@ const (
 // exercise is a question ready to be asked and graded.
 type exercise struct {
 	Question
+	from     string // where it is asked, for the history
 	word     *Word  // set for vocabulary
 	say      string // the part to pronounce, if not the whole solution
 	typos    bool   // a near miss earns a second try
@@ -29,6 +31,7 @@ type exercise struct {
 	accepted []string
 	norm     func(string) string
 	grade    func(right bool)
+	remove   func() tea.Cmd // deletes a wrong generated exercise; may be nil
 }
 
 type phase int
@@ -61,6 +64,7 @@ type session struct {
 	choice int
 	almost bool // one typo away: gets a second try
 	good   bool
+	asked  time.Time // when the question appeared
 }
 
 func (d *Data) In(topic string) []Word {
@@ -104,9 +108,9 @@ func (a *App) studyWords(name string, words []Word) tea.Cmd {
 		// Young words are asked German → English. The harder direction starts
 		// once a word has been remembered on a later day.
 		reverse := a.progress.Cards[w.German()].Box >= 2
-		s.queue = append(s.queue, wordExercise(w, reverse, func(right bool) {
-			a.progress.Grade(w.German(), right, now)
-		}))
+		e := wordExercise(w, reverse, func(right bool) { a.progress.Grade(w.German(), right, now) })
+		e.from = "words/" + direction(reverse)
+		s.queue = append(s.queue, e)
 	}
 	return s.start(a)
 }
@@ -153,7 +157,7 @@ func (a *App) startDrill(name string) tea.Cmd {
 		q := d.Make(a.data)
 		if key := q.Prompt + q.Hint; !seen[key] {
 			seen[key] = true
-			s.queue = append(s.queue, exercise{Question: q, norm: normalize,
+			s.queue = append(s.queue, exercise{Question: q, from: "drill/" + d.Name, norm: normalize,
 				accepted: []string{normalize(q.Answer)},
 				grade:    func(right bool) { a.progress.CountDrill(d.Name, right) }})
 		}
@@ -165,6 +169,7 @@ func shuffle[T any](s []T) { rand.Shuffle(len(s), func(i, j int) { s[i], s[j] = 
 
 func (s *session) start(a *App) tea.Cmd {
 	s.planned = len(s.queue)
+	s.asked = time.Now()
 	if len(s.fresh) == 0 {
 		s.phase = asking
 	}
@@ -187,6 +192,9 @@ func (s *session) help() string {
 	case s.phase == finished:
 		return "enter done  r again"
 	case s.phase == answered:
+		if s.queue[s.at].remove != nil {
+			return "enter continue  p listen  x this exercise is wrong  esc leave"
+		}
 		return "enter continue  p listen  esc leave"
 	case len(s.queue[s.at].Choices) > 0:
 		return fmt.Sprintf("1-%d answer", len(s.queue[s.at].Choices)) + "  ←→ choose  enter confirm  esc leave"
@@ -209,6 +217,7 @@ func (s *session) update(a *App, msg tea.Msg) tea.Cmd {
 		case "enter", "right", "space":
 			if s.card++; s.card == len(s.fresh) {
 				s.phase = asking
+				s.asked = time.Now()
 			}
 		case "left":
 			s.card = max(0, s.card-1)
@@ -217,6 +226,9 @@ func (s *session) update(a *App, msg tea.Msg) tea.Cmd {
 	case answered:
 		if key == "enter" || key == "space" {
 			return s.next(a)
+		}
+		if e := s.queue[s.at]; key == "x" && e.remove != nil {
+			return s.drop(a, e)
 		}
 		return nil
 	case finished:
@@ -259,9 +271,16 @@ func (s *session) answer(a *App, text string) tea.Cmd {
 	e := s.queue[s.at]
 	right, close := match(e.norm(text), e.accepted)
 	// In grammar a wrong letter is usually the mistake itself, not a typo.
+	at := e.attempt(text)
+	at.Right, at.Repeat = right, s.at >= s.planned
+	at.Seconds = int(time.Since(s.asked).Seconds())
 	if close && !s.almost && e.typos {
 		s.almost = true
-		return nil
+		at.Typo = true
+		return a.record(at)
+	}
+	if cmd := a.record(at); cmd != nil {
+		return cmd
 	}
 	s.good, s.phase = right, answered
 	if !right {
@@ -281,7 +300,12 @@ func (s *session) answer(a *App, text string) tea.Cmd {
 
 func (s *session) next(a *App) tea.Cmd {
 	s.at++
-	s.phase, s.almost, s.choice = asking, false, 0
+	return s.show(a)
+}
+
+// show asks the question at s.at, or finishes when there is none.
+func (s *session) show(a *App) tea.Cmd {
+	s.phase, s.almost, s.choice, s.asked = asking, false, 0, time.Now()
 	s.input.Reset()
 	if s.at == len(s.queue) {
 		s.phase = finished
@@ -455,3 +479,50 @@ func centered(w int, blocks ...string) string {
 func (s *session) typing() bool { return s.phase == asking && len(s.queue[s.at].Choices) == 0 }
 
 func (s *session) focus() tea.Cmd { return s.input.Focus() }
+
+func direction(reverse bool) string {
+	if reverse {
+		return enDe
+	}
+	return deEn
+}
+
+// attempt describes the exercise for the history.
+func (e exercise) attempt(answer string) Attempt {
+	at := Attempt{Time: time.Now(), From: e.from, Question: e.Prompt, Hint: e.Hint,
+		Expected: e.Answer, Answer: strings.TrimSpace(answer)}
+	if e.word != nil {
+		at.Question, at.Expected, at.Hint = e.word.German(), e.word.English, ""
+		if e.reverse {
+			at.Question, at.Expected = at.Expected, at.Question
+		}
+	}
+	return at
+}
+
+// drop takes an exercise reported as wrong out of the session and the lesson,
+// as if it had never been asked.
+func (s *session) drop(a *App, e exercise) tea.Cmd {
+	same := func(x exercise) bool { return x.Prompt == e.Prompt && x.Answer == e.Answer }
+	wasRight := !slices.ContainsFunc(s.missed, same)
+	kept := slices.DeleteFunc(slices.Clone(s.queue[:s.at]), same)
+	rest := slices.DeleteFunc(slices.Clone(s.queue[s.at:]), same)
+	s.at = len(kept)
+	s.queue = append(kept, rest...)
+	s.missed = slices.DeleteFunc(s.missed, same)
+	s.planned--
+	if wasRight {
+		s.right--
+	}
+	at := e.attempt("")
+	at.Flagged = true
+	if cmd := a.record(at); cmd != nil {
+		return cmd
+	}
+	if cmd := e.remove(); cmd != nil {
+		return cmd
+	}
+	cmd := s.show(a)
+	a.notice = "Removed. The tutor's lesson no longer has this exercise."
+	return cmd
+}

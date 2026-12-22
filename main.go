@@ -2,6 +2,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"slices"
@@ -46,10 +47,14 @@ func run(args []string) error {
 		return err
 	}
 	a := newApp(data, progress)
+	if err := errors.Join(a.history.load(), a.tutor.load()); err != nil {
+		return err
+	}
 	if err := a.open(args); err != nil {
 		return err
 	}
 	defer a.voice.close()
+	defer a.tutor.stop()
 	if _, err := tea.NewProgram(a).Run(); err != nil {
 		return err
 	}

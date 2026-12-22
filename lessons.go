@@ -21,6 +21,7 @@ type Lesson struct {
 	Words     []Word
 	Pages     []Page
 	Exercises []LessonExercise
+	Personal  bool // written by the tutor
 }
 
 type Page struct {
@@ -161,29 +162,52 @@ func (l *Lesson) parseExercise(kind, value string) error {
 	for i := range f {
 		f[i] = strings.TrimSpace(f[i])
 	}
-	e := LessonExercise{Kind: kind, Prompt: f[0], Hint: f[1], Why: f[3]}
-	gap := strings.Contains(e.Prompt, "___")
 	sep := " / "
-	switch kind {
-	case "translate", "order":
-		if gap {
-			return fmt.Errorf("%s takes no ___", kind)
-		}
-	case "gap", "choose":
-		if !gap {
-			return fmt.Errorf("%s needs a ___", kind)
-		}
-		if kind == "choose" {
-			sep = ", "
-		}
-	default:
-		return fmt.Errorf("unknown exercise %q", kind)
+	if kind == "choose" {
+		sep = ", "
 	}
-	e.Answers = strings.Split(f[2], sep)
-	if e.Prompt == "" || slices.Contains(e.Answers, "") || (kind == "choose" && len(e.Answers) < 2) {
-		return fmt.Errorf("the prompt or the answer is missing")
+	e := LessonExercise{Kind: kind, Prompt: f[0], Hint: f[1], Answers: strings.Split(f[2], sep), Why: f[3]}
+	if err := e.check(); err != nil {
+		return err
 	}
 	l.Exercises = append(l.Exercises, e)
+	return nil
+}
+
+// check reports exercises that could not be asked or answered.
+func (e LessonExercise) check() error {
+	gaps := strings.Count(e.Prompt, "___")
+	switch e.Kind {
+	case "translate", "order":
+		if gaps > 0 {
+			return fmt.Errorf("%s takes no ___", e.Kind)
+		}
+	case "gap", "choose":
+		if gaps != 1 {
+			return fmt.Errorf("%s needs one ___", e.Kind)
+		}
+	default:
+		return fmt.Errorf("unknown exercise %q", e.Kind)
+	}
+	if e.Prompt == "" || len(e.Answers) == 0 {
+		return fmt.Errorf("the prompt or the answer is missing")
+	}
+	seen := map[string]bool{}
+	width := 0
+	for _, answer := range e.Answers {
+		key := normalizeSentence(answer)
+		if key == "" || strings.Contains(answer, "_") {
+			return fmt.Errorf("unusable answer %q", answer)
+		}
+		if e.Kind == "choose" && seen[key] {
+			return fmt.Errorf("two buttons say %q", answer)
+		}
+		seen[key] = true
+		width += lipgloss.Width(answer) + 9 // the button around it
+	}
+	if e.Kind == "choose" && (len(e.Answers) < 2 || width > 68) {
+		return fmt.Errorf("choose needs two or more short answers")
+	}
 	return nil
 }
 
@@ -264,13 +288,42 @@ func (p *Progress) finishLesson(l Lesson, percent int, now time.Time) (added int
 	return added
 }
 
+// lessonScore counts the finished lessons and averages their best scores.
+func (p *Progress) lessonScore(lessons []Lesson) (done, average int) {
+	for _, l := range lessons {
+		if r, ok := p.Lessons[l.ID]; ok {
+			done++
+			average += r.Best
+		}
+	}
+	return done, average / max(done, 1)
+}
+
 func (a *App) startLessonPractice(l Lesson) tea.Cmd {
+	if l.Personal { // exercises may have been removed since
+		var ok bool
+		if l, ok = a.personalLesson(l.ID); !ok {
+			a.notice = "This lesson has no exercises left."
+			return nil
+		}
+	}
 	s := &session{name: l.Title, section: secLessons,
 		again: func(a *App) tea.Cmd { return a.startLessonPractice(l) }}
-	for _, e := range l.Exercises {
-		s.queue = append(s.queue, e.build())
+	if l.Personal {
+		s.section = secTutor
+	}
+	for _, le := range l.Exercises {
+		e := le.build()
+		e.from = "lesson/" + l.ID
+		if l.Personal {
+			e.remove = func() tea.Cmd { return a.removeExercise(l.ID, le) }
+		}
+		s.queue = append(s.queue, e)
 	}
 	s.finish = func(a *App) string {
+		if s.planned == 0 {
+			return "" // every exercise was reported as wrong
+		}
 		added := a.progress.finishLesson(l, 100*s.right/s.planned, time.Now())
 		if added > 0 {
 			return fmt.Sprintf("Lesson done, %d new words to review from tomorrow", added)
@@ -297,7 +350,12 @@ func (r *lessonReader) examples() []PageLine {
 	return out
 }
 
-func (r *lessonReader) title() string { return "lessons · " + r.lesson.Title }
+func (r *lessonReader) title() string {
+	if r.lesson.Personal {
+		return "tutor · " + r.lesson.Title
+	}
+	return "lessons · " + r.lesson.Title
+}
 
 func (r *lessonReader) help() string {
 	next := "next"

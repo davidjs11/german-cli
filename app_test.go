@@ -189,9 +189,34 @@ func TestNothingIsCutOffAtTheSmallestSize(t *testing.T) {
 	for _, d := range drills {
 		a.progress.Drills[d.Name] = Tally{Right: 1000}
 	}
+	for _, l := range a.data.Lessons {
+		a.progress.Lessons[l.ID] = LessonRecord{Done: "2020-01-01", Best: 100}
+	}
 	for section := 2; section <= sections; section++ { // lesson goals may be long
 		if got := press(t, a, string(rune('0'+section))); strings.Contains(got, "…") {
 			t.Errorf("section %d is cut off:\n%s", section, got)
+		}
+	}
+}
+
+func TestProgressShowsLessons(t *testing.T) {
+	for _, h := range []int{minHeight, 22, 26} {
+		a := testApp(t, minWidth, h)
+		a.tutor.Reviews = []Review{{ID: "x", Lesson: PersonalLesson{Title: "Den", Goal: "Use den",
+			Pages:     []PersonalPage{{Title: "Den", Text: "Masculine objects take den."}},
+			Exercises: []PersonalExercise{{Kind: "gap", Prompt: "Ich sehe ___ Hund.", Answers: []string{"den"}}}}}}
+		a.progress.Lessons[a.data.Lessons[0].ID] = LessonRecord{Best: 90}
+		a.progress.Lessons[a.data.Lessons[1].ID] = LessonRecord{Best: 70}
+		a.progress.Lessons["tutor-x"] = LessonRecord{Best: 50}
+		got := press(t, a, "7")
+		want := []string{"2/10, 80% average", "1/1, 50% average"}
+		if h == minHeight {
+			want = []string{"3/11, 70% average", "still new"}
+		}
+		for _, s := range append(want, "plurals") { // the last line
+			if !strings.Contains(got, s) {
+				t.Errorf("height %d: no %q in:\n%s", h, s, got)
+			}
 		}
 	}
 }

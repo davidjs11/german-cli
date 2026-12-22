@@ -8,7 +8,7 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
-// reader pages through the cheatsheets.
+// reader pages through cheatsheets and the tutor's reviews.
 type reader struct {
 	section int
 	count   int

@@ -56,6 +56,12 @@ A good routine is ten minutes a day: a lesson, then a word session.
 **Messages**: opening the app shows a song, a joke or a tip. Press `n` for another
 one, or carry on with any other key.
 
+**Tutor**: every answer you give is kept. After 30 of them you can ask for a review:
+Claude looks at your scores and mistakes, tells you what to work on and writes a lesson
+for you. If an exercise in it is wrong, press `x` after answering to remove it. This
+needs [Claude Code](https://claude.com/claude-code), logged in. A summary of your
+results is sent to Anthropic, and only when you ask. Everything else works offline.
+
 ## Listening
 
 Press `p` (`ctrl+p` while typing) to hear the German on the screen, and again to
@@ -65,6 +71,8 @@ work offline.
 
 ## Adding material
 
+The tutor's instructions are in `data/tutor.txt`.
+
 Lessons are text files in `data/lessons/`; the format is described in the README
 there.
 
@@ -72,8 +80,8 @@ For the rest, edit `data/words.txt`, `data/verbs.txt`, `data/examples.txt`,
 `data/messages.txt` or add a file to `data/sheets/`. Rebuild afterwards. The formats are described at the top of the files. `go test` catches
 duplicates and ambiguous translations.
 
-Your progress lives in `~/.local/share/german/progress.json`, outside the
-repository.
+Your progress lives in `~/.local/share/german/`, outside the repository:
+`progress.json`, `history.jsonl` (every answer) and `tutor.json` (reviews).
 
 ## Code
 
@@ -86,6 +94,7 @@ repository.
 | `greeting.go` | the message shown when the app opens |
 | `vocab.go`, `verbs.go` | word list, word pages, conjugation |
 | `lookup.go` | WordReference |
+| `history.go`, `tutor.go` | every answer, and the reviews based on them |
 | `reader.go` | cheatsheets |
 | `voice.go` | pronunciation |
 | `data.go`, `data/` | the learning material, built into the program |

@@ -84,14 +84,7 @@ func (p *Progress) Save() error {
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Dir(p.path), 0o755); err != nil {
-		return err
-	}
-	tmp := p.path + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o644); err != nil {
-		return err
-	}
-	return os.Rename(tmp, p.path)
+	return writeFile(p.path, b)
 }
 
 // Grade records the first answer to a word in a session.
