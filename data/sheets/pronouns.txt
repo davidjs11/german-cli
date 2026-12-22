@@ -1,0 +1,11 @@
+Pronouns
+                    nom     acc     dat      my, your ...
+  I                 ich     mich    mir      mein
+  you (informal)    du      dich    dir      dein
+  he                er      ihn     ihm      sein
+  she               sie     sie     ihr      ihr
+  it                es      es      ihm      sein
+  we                wir     uns     uns      unser
+  you (plural)      ihr     euch    euch     euer
+  they              sie     sie     ihnen    ihr
+  you (formal)      Sie     Sie     Ihnen    Ihr

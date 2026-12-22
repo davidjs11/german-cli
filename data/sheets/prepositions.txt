@@ -1,0 +1,11 @@
+Prepositions and their case
+  accusative   durch  für  gegen  ohne  um
+  dative       aus  bei  mit  nach  seit  von  zu
+  either       an  auf  hinter  in  neben  über  unter  vor  zwischen
+                 where to? → accusative    Ich gehe in die Küche.
+                 where?    → dative        Ich bin in der Küche.
+
+  Short forms
+    in + dem = im     an + dem = am     zu + dem = zum
+    in + das = ins    an + das = ans    zu + der = zur
+    von + dem = vom   bei + dem = beim

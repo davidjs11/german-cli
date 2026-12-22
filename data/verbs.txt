@@ -1,0 +1,47 @@
+# Format:  infinitive | english | present | auxiliary | past participle
+# present: empty = regular; one word = stem used for du/er (fahren: fähr);
+#          six comma-separated forms = fully irregular.
+# participle "-" = left out of the perfect-tense drill.
+# These also appear as vocabulary under the topic "verbs".
+
+sein | to be | bin,bist,ist,sind,seid,sind | sein | gewesen
+haben | to have | habe,hast,hat,haben,habt,haben | haben | gehabt
+werden | to become | werde,wirst,wird,werden,werdet,werden | sein | geworden
+gehen | to go / walk (on foot) | | sein | gegangen
+kommen | to come | | sein | gekommen
+machen | to do / make | | haben | gemacht
+sagen | to say | | haben | gesagt
+wohnen | to live (reside) | | haben | gewohnt
+heißen | to be called | | haben | geheißen
+sprechen | to speak | sprich | haben | gesprochen
+lernen | to learn | | haben | gelernt
+arbeiten | to work | | haben | gearbeitet
+essen | to eat | iss | haben | gegessen
+trinken | to drink | | haben | getrunken
+schlafen | to sleep | schläf | haben | geschlafen
+sehen | to see | sieh | haben | gesehen
+hören | to hear | | haben | gehört
+lesen | to read | lies | haben | gelesen
+schreiben | to write | | haben | geschrieben
+kaufen | to buy | | haben | gekauft
+geben | to give | gib | haben | gegeben
+nehmen | to take | nimm | haben | genommen
+finden | to find | | haben | gefunden
+fragen | to ask | | haben | gefragt
+antworten | to answer | | haben | geantwortet
+fahren | to drive / ride (by vehicle) | fähr | sein | gefahren
+laufen | to run | läuf | sein | gelaufen
+fliegen | to fly | | sein | geflogen
+bleiben | to stay | | sein | geblieben
+helfen | to help | hilf | haben | geholfen
+spielen | to play | | haben | gespielt
+warten | to wait | | haben | gewartet
+denken | to think | | haben | gedacht
+wissen | to know (a fact) | weiß,weißt,weiß,wissen,wisst,wissen | haben | gewusst
+kennen | to know (a person or place) | | haben | gekannt
+öffnen | to open | | haben | geöffnet
+verstehen | to understand | | haben | verstanden
+können | to be able to / can | kann,kannst,kann,können,könnt,können | haben | -
+müssen | to have to / must | muss,musst,muss,müssen,müsst,müssen | haben | -
+wollen | to want to / want | will,willst,will,wollen,wollt,wollen | haben | -
+dürfen | to be allowed to / may | darf,darfst,darf,dürfen,dürft,dürfen | haben | -

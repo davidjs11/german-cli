@@ -1,0 +1,11 @@
+Plurals
+  The article is always "die". There are five common patterns:
+
+  -e  (often + umlaut)   der Tisch   Tische     der Stuhl   Stühle
+  -er (+ umlaut)         das Kind    Kinder     das Buch    Bücher
+  -(e)n                  die Frau    Frauen     die Lampe   Lampen
+  no ending (± umlaut)   das Zimmer  Zimmer     der Vater   Väter
+  -s                     das Auto    Autos
+
+  Most feminine nouns take -(e)n.
+  -er, -en, -el and -chen usually add no ending (der, das).

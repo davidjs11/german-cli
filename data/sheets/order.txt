@@ -1,0 +1,18 @@
+Word order
+  The verb is the second element of a statement.
+    Ich gehe heute ins Kino.
+    Heute gehe ich ins Kino.      (the subject moves behind the verb)
+
+  Yes/no questions start with the verb.
+    Gehst du heute ins Kino?
+
+  A second verb goes to the end.
+    Ich will heute ins Kino gehen.
+    Ich bin gestern ins Kino gegangen.
+
+  After weil, dass, wenn, ob ... the conjugated verb goes to the end.
+    Ich bleibe hier, weil ich müde bin.
+
+  und, aber, oder, denn change nothing.
+  Other details usually go: time, manner, place.
+    Ich fahre morgen mit dem Zug nach Berlin.

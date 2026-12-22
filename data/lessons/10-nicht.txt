@@ -1,0 +1,33 @@
+title: Saying no
+goal: choose between nicht and kein
+words: nicht, aber, immer, nie, das Fleisch, der Tee, verstehen
+
+== nicht
+*nicht* means not. It usually comes late in the sentence, but before the thing it
+negates, such as an adjective or a place.
+> Ich verstehe nicht. | I don't understand.
+> Das ist nicht gut. | That is not good.
+> Wir wohnen nicht in Berlin. | We don't live in Berlin.
+
+== kein
+Use *kein* with a noun that would have ein or no article at all.
+> Ich habe kein Geld. | I have no money.
+> Er isst kein Fleisch. | He doesn't eat meat.
+> Ich trinke keinen Tee. | I don't drink tea.
+
+== A quick test
+Would English say "not a", "not any" or "no" before a noun? Then use *kein*.
+Everything else takes *nicht*.
+> Das ist kein Hund. | That is not a dog.
+> Das ist nicht der Hund. | That is not the dog.
+> Ich bin müde, aber ich schlafe nicht. | I'm tired, but I'm not sleeping.
+
+== practice
+choose: Das ist ___ gut. | | nicht, kein, keine | gut is not a noun, so nicht
+choose: Ich habe ___ Geld. | das Geld | kein, nicht, keine | Geld is a noun without an article, so kein
+choose: Wir wohnen ___ in Berlin. | | nicht, kein, keinen | a place is negated with nicht
+gap: Ich trinke ___ Tee. | der Tee | keinen | a der noun as object: kein becomes keinen
+gap: Das ist ___ der Hund. | | nicht | the noun already has der, so nicht
+translate: I don't understand. | | Ich verstehe nicht |
+translate: He doesn't eat meat. | | Er isst kein Fleisch |
+order: That is not good. | | Das ist nicht gut |

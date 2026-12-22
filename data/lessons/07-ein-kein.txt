@@ -1,0 +1,28 @@
+title: a, an and not a
+goal: use ein and kein
+words: der Apfel, das Ei, das Auto, die Tasche, das Fahrrad, der Stuhl
+
+== ein or eine
+*ein* goes with der and das nouns, *eine* with die nouns.
+There is no plural, just as in English.
+> Das ist ein Stuhl. | That is a chair.
+> Das ist eine Tasche. | That is a bag.
+> Das ist ein Auto. | That is a car.
+> Das sind Äpfel. | Those are apples.
+
+== kein: not a, no
+Put a *k* in front and you have the negative. Unlike ein, *keine* also works for
+the plural.
+> Das ist kein Ei. | That is not an egg.
+> Das ist keine Lampe. | That is not a lamp.
+> Das sind keine Äpfel. | Those are not apples.
+
+== practice
+choose: Das ist ___ Apfel. | a · der Apfel | ein, eine | der and das nouns take ein
+choose: Das ist ___ Tasche. | a · die Tasche | eine, ein | die nouns take eine
+gap: Das ist ___ Fahrrad. | a · das Fahrrad | ein | der and das nouns take ein
+gap: Das ist ___ Katze. | not a · die Katze | keine | die nouns take keine
+gap: Das ist ___ Auto. | not a · das Auto | kein | der and das nouns take kein
+gap: Das sind ___ Äpfel. | not, no | keine | the plural takes keine
+translate: That is a chair. | der Stuhl | Das ist ein Stuhl |
+translate: That is not an egg. | das Ei | Das ist kein Ei |

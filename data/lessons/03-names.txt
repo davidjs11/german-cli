@@ -1,0 +1,33 @@
+title: Who are you?
+goal: say your name and where you are from
+words: wie, wer, wo, woher, heißen, kommen, wohnen
+
+== Your name
+The verb *heißen* means to be called.
+> Wie heißt du? | What's your name?
+> Ich heiße Anna. | My name is Anna.
+> Und du? | And you?
+
+== Where you are from
+*Aus* means from, *in* means in.
+> Woher kommst du? | Where are you from?
+> Ich komme aus Spanien. | I'm from Spain.
+> Wo wohnst du? | Where do you live?
+> Ich wohne in Berlin. | I live in Berlin.
+
+== du or Sie?
+Say *du* to friends, family, children and usually other young people. Say *Sie*,
+always with a capital S, to adults you don't know.
+> Wie heißt du? | What's your name? (informal)
+> Wie heißen Sie? | What's your name? (formal)
+> Woher kommen Sie? | Where are you from? (formal)
+
+== practice
+gap: Ich ___ Anna. | heißen | heiße | ich takes the ending -e
+gap: Wie ___ du? | heißen | heißt | du heißt
+choose: Ich komme ___ Spanien. | from | aus, in, wo | aus means from
+choose: You ask a policeman: *Wie heißen ___?* | | Sie, du, ich | Sie is for adults you don't know
+order: I live in Berlin. | | Ich wohne in Berlin |
+order: Where are you from? | informal | Woher kommst du |
+translate: And you? | informal | Und du |
+translate: Where do you live? | informal | Wo wohnst du | wo asks where, woher asks where from

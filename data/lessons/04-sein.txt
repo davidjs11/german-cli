@@ -1,0 +1,31 @@
+title: To be
+goal: describe yourself and others with sein
+words: sein, müde, glücklich, jung, alt, groß, klein
+
+== The most important verb
+*sein* is irregular, so learn it by heart:
+
+  ich  *bin*          wir  *sind*
+  du   *bist*         ihr  *seid*
+  er, sie, es  *ist*  sie, Sie  *sind*
+> Ich bin Anna. | I am Anna.
+> Du bist jung. | You are young.
+> Er ist groß. | He is tall.
+
+== He, she, they
+*er* is he, *sie* is she and *es* is it. But *sie* can also mean they:
+the verb tells you which.
+> Sie ist müde. | She is tired.
+> Sie sind müde. | They are tired.
+> Wir sind hier. | We are here.
+> Ihr seid glücklich. | You (all) are happy.
+
+== practice
+gap: Ich ___ müde. | sein | bin | ich bin
+gap: Du ___ jung. | sein | bist | du bist
+gap: Wir ___ hier. | sein | sind | wir sind
+gap: Ihr ___ glücklich. | sein | seid | ihr seid
+choose: Sie ___ müde. | she | ist, sind, seid | she: sie ist, they: sie sind
+choose: Sie ___ alt. | they | sind, ist, bist | she: sie ist, they: sie sind
+translate: He is tall. | | Er ist groß |
+translate: I am here. | | Ich bin hier |

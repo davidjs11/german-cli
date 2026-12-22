@@ -1,0 +1,34 @@
+title: Everyday verbs
+goal: say what people do
+words: machen, lernen, arbeiten, trinken, spielen, kaufen, heute
+
+== One pattern for most verbs
+Take off the *-en* and add an ending that matches the person:
+
+  ich  wohn*e*           wir  wohn*en*
+  du   wohn*st*          ihr  wohn*t*
+  er, sie, es  wohn*t*   sie, Sie  wohn*en*
+> Ich lerne Deutsch. | I am learning German.
+> Du spielst gut. | You play well.
+> Sie trinkt Kaffee. | She drinks coffee.
+
+== Only one present tense
+German has no "am learning". *Ich lerne* means both I learn and I am learning.
+> Was machst du? | What are you doing?
+> Wir kaufen Brot. | We are buying bread.
+> Sie lernen heute. | They are studying today.
+
+== A small helper e
+When the stem ends in *t* or *d*, slip in an *e* so you can pronounce it.
+> Er arbeitet heute. | He is working today.
+> Du arbeitest viel. | You work a lot.
+
+== practice
+gap: Ich ___ Deutsch. | lernen | lerne | ich takes -e
+gap: Du ___ gut. | spielen | spielst | du takes -st
+gap: Anna ___ Kaffee. | trinken | trinkt | er, sie and es take -t
+gap: Wir ___ Brot. | kaufen | kaufen | wir looks like the infinitive
+gap: Er ___ heute. | arbeiten | arbeitet | the stem ends in t, so add an e
+order: What are you doing today? | informal | Was machst du heute |
+translate: I am learning German. | | Ich lerne Deutsch |
+translate: She drinks coffee. | | Sie trinkt Kaffee |

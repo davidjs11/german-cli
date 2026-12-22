@@ -1,0 +1,15 @@
+Present tense
+               wohnen    arbeiten    fahren
+  ich     -e   wohne     arbeite     fahre
+  du      -st  wohnst    arbeitest   fährst
+  er/sie/es -t wohnt     arbeitet    fährt
+  wir     -en  wohnen    arbeiten    fahren
+  ihr     -t   wohnt     arbeitet    fahrt
+  sie/Sie -en  wohnen    arbeiten    fahren
+
+  Stem ends in -t or -d: add an e before -st and -t.
+  Stem ends in -s, -ß or -z: du only adds -t (du heißt).
+  Some verbs change their vowel, only for du and er/sie/es:
+    a → ä   fahren, fährt      e → i   geben, gibt      e → ie   sehen, sieht
+
+  Every verb in the list has its own page under "verbs".

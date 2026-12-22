@@ -1,0 +1,28 @@
+One file per lesson, named NN-id.txt. NN sets the order and can change freely;
+the id is what progress is saved under, so keep it once a lesson is in use.
+
+  title: Hello and goodbye
+  goal: what you can do after this lesson
+  words: hallo, der Mann            (optional; must exist in words.txt)
+
+  == Page title                     (explanation pages, any number)
+  Text, with *important bits* between stars.
+  Lines are joined into paragraphs and wrapped; start a line with two spaces to
+  keep it as it is.
+  > Guten Tag! | Hello!             (example: German | English, can be listened to)
+
+  == practice                       (always last)
+  kind: prompt | hint | answer | why
+
+Kinds:
+  translate  prompt is English, the answer German
+  order      like translate, but the German words are shown shuffled
+  gap        prompt is a German sentence with ___
+  choose     like gap, with buttons: list the right answer first, then the
+             wrong ones, separated by commas
+In translate, order and gap, " / " separates alternative answers; the first one
+is shown as the solution. hint and why may be left empty. If a prompt mixes in
+English, put stars around the German part, which is then the only part read aloud:
+  choose: You go to bed: *___!* | | Gute Nacht, Hallo | why
+
+A page must fit the smallest window; "go test" checks that and everything else.

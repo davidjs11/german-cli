@@ -1,0 +1,44 @@
+title: How German sounds
+goal: read simple words aloud
+words: schön, die Tür, das Haus, neu, das Bier, die Zeit, die Straße
+
+== Good news
+German is read almost exactly as it is written. Listen to each example, then
+repeat it aloud. Listening a second time plays it slower.
+> Wasser | water: W sounds like English V
+> Vater | father: V usually sounds like F
+> Zeit | time: Z sounds like TS
+> ja | yes: J sounds like English Y
+
+== Umlauts and ß
+Say "ee", keep your tongue still and round your lips: that is *ü*. Do the same
+with "ay" and you get *ö*. *ä* is like the e in "bed". *ß* is a sharp S.
+> Tür | door
+> schön | beautiful
+> Käse | cheese
+> Straße | street: ST at the start of a word sounds like SHT
+
+== Letters that team up
+*ei* sounds like "eye", *ie* like "ee". Say the name of the second letter in
+English and you are right.
+> mein | my
+> Bier | beer
+> neu | new: EU and ÄU sound like "oy"
+> Haus | house: AU sounds like "ow"
+
+== The two CH sounds
+After a, o, u it is a rough sound in the throat. After e, i, ä, ö, ü it is soft,
+like the h in "huge". *sch* is simply "sh".
+> Buch | book
+> ich | I
+> Schule | school
+
+== practice
+choose: The W in *Wasser* sounds like English ___ | | V, W, F | W sounds like English V
+choose: The Z in *Zeit* sounds like ___ | | TS, S, Z | Z always sounds like TS
+choose: The EI in *mein* sounds like ___ | | eye, ee, ay | ei: say the English name of the I
+choose: The IE in *Bier* sounds like ___ | | ee, eye, eh | ie: say the English name of the E
+choose: The V in *Vater* sounds like ___ | | F, V, W | V usually sounds like F
+choose: The EU in *neu* sounds like ___ | | oy, you, ay | eu and äu sound like oy
+translate: beautiful | | schön |
+translate: door | with its article | die Tür |

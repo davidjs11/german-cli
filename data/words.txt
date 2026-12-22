@@ -1,0 +1,165 @@
+# Format:  german | english / alternatives (hint) | plural | flags
+# "[name]" starts a topic. New words are introduced in file order.
+# plural: only for nouns; "-" = no usual plural, "pl" = plural-only noun.
+# flags: "weak" = noun that adds -(e)n outside the nominative (den Studenten).
+
+[basics]
+ja | yes
+nein | no
+danke | thanks / thank you
+bitte | please / you're welcome
+hallo | hello / hi
+tschüss | bye / goodbye
+und | and
+oder | or
+aber | but
+nicht | not
+auch | also / too
+sehr | very
+hier | here
+dort | there
+heute | today
+morgen | tomorrow
+gestern | yesterday
+jetzt | now
+immer | always
+nie | never
+oft | often
+vielleicht | maybe / perhaps
+mit | with
+ohne | without
+für | for
+
+[questions]
+wer | who
+was | what
+wo | where (location)
+wohin | where to
+woher | where from
+wann | when
+warum | why
+wie | how
+wie viel | how much
+
+[phrases]
+guten Morgen | good morning
+guten Tag | good day / hello (formal)
+guten Abend | good evening
+gute Nacht | good night
+auf Wiedersehen | goodbye (formal)
+Entschuldigung | excuse me / sorry
+
+[people]
+der Mann | man | Männer
+die Frau | woman | Frauen
+das Kind | child / kid | Kinder
+der Freund | friend (male) | Freunde
+die Mutter | mother | Mütter
+der Vater | father | Väter
+die Eltern | parents | pl
+der Bruder | brother | Brüder
+die Schwester | sister | Schwestern
+der Sohn | son | Söhne
+die Tochter | daughter | Töchter
+der Junge | boy | Jungen | weak
+das Mädchen | girl | Mädchen
+der Lehrer | teacher (male) | Lehrer
+der Arzt | doctor (male) | Ärzte
+der Mensch | human / person | Menschen | weak
+
+[food]
+das Wasser | water | -
+das Brot | bread | Brote
+der Käse | cheese | -
+die Milch | milk | -
+der Kaffee | coffee | -
+der Tee | tea | -
+das Bier | beer | Biere
+der Wein | wine | Weine
+der Apfel | apple | Äpfel
+das Ei | egg | Eier
+das Fleisch | meat | -
+der Fisch | fish | Fische
+die Kartoffel | potato | Kartoffeln
+das Gemüse | vegetables | -
+das Obst | fruit | -
+der Kuchen | cake | Kuchen
+das Frühstück | breakfast | -
+
+[home]
+das Haus | house | Häuser
+die Wohnung | apartment / flat | Wohnungen
+das Zimmer | room | Zimmer
+die Küche | kitchen | Küchen
+die Tür | door | Türen
+das Fenster | window | Fenster
+der Tisch | table | Tische
+der Stuhl | chair | Stühle
+das Bett | bed | Betten
+die Lampe | lamp | Lampen
+der Schlüssel | key | Schlüssel
+der Garten | garden / yard | Gärten
+
+[city]
+die Stadt | city / town | Städte
+die Straße | street / road | Straßen
+der Bahnhof | train station / station | Bahnhöfe
+der Zug | train | Züge
+das Auto | car | Autos
+das Fahrrad | bicycle / bike | Fahrräder
+der Flughafen | airport | Flughäfen
+die Schule | school | Schulen
+das Geschäft | shop / store | Geschäfte
+die Brücke | bridge | Brücken
+das Krankenhaus | hospital | Krankenhäuser
+der Platz | square / place / seat | Plätze
+
+[things]
+das Buch | book | Bücher
+die Zeitung | newspaper | Zeitungen
+das Handy | cell phone / mobile phone / phone | Handys
+der Computer | computer | Computer
+die Tasche | bag | Taschen
+der Brief | letter (mail) | Briefe
+das Bild | picture / image | Bilder
+die Uhr | clock / watch | Uhren
+das Geld | money | -
+der Hund | dog | Hunde
+die Katze | cat | Katzen
+der Vogel | bird | Vögel
+das Pferd | horse | Pferde
+der Baum | tree | Bäume
+die Blume | flower | Blumen
+
+[time]
+der Tag | day | Tage
+die Nacht | night | Nächte
+die Woche | week | Wochen
+der Monat | month | Monate
+das Jahr | year | Jahre
+die Stunde | hour | Stunden
+der Abend | evening | Abende
+die Zeit | time | Zeiten
+das Wochenende | weekend | Wochenenden
+
+[adjectives]
+gut | good
+schlecht | bad
+groß | big / large / tall
+klein | small / little
+neu | new
+alt | old
+jung | young
+schön | beautiful
+hässlich | ugly
+schnell | fast / quick
+langsam | slow
+warm | warm
+kalt | cold
+teuer | expensive
+billig | cheap
+müde | tired
+einfach | easy / simple
+schwierig | difficult / hard
+wichtig | important
+glücklich | happy

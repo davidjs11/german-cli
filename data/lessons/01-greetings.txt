@@ -1,0 +1,35 @@
+title: Hello and goodbye
+goal: greet people and be polite
+words: hallo, tschüss, danke, bitte, ja, nein, guten Morgen, guten Tag, guten Abend
+
+== Saying hello
+*Hallo* works almost anywhere. With strangers, or in a shop or an office, use a
+greeting that fits the time of day.
+> Hallo! | Hello!
+> Guten Morgen! | Good morning!
+> Guten Tag! | Hello! (daytime)
+> Guten Abend! | Good evening!
+
+== Saying goodbye
+*Tschüss* is friendly and very common. *Auf Wiedersehen* is more formal.
+*Gute Nacht* is only for bedtime.
+> Tschüss! | Bye!
+> Auf Wiedersehen! | Goodbye!
+> Bis morgen! | See you tomorrow!
+> Gute Nacht! | Good night!
+
+== Please and thank you
+*Bitte* means please, and it is also the answer to thank you.
+> Ein Wasser, bitte. | A water, please.
+> Danke! | Thank you!
+> Bitte! | You're welcome!
+> Entschuldigung! | Excuse me! / Sorry!
+
+== practice
+choose: It's 8 a.m. at the bakery: *___!* | | Guten Morgen, Guten Abend, Gute Nacht | Guten Morgen is for the morning
+choose: You go to bed: *___!* | | Gute Nacht, Guten Tag, Hallo | Gute Nacht is for bedtime
+choose: - Danke! - *___!* | you're welcome | Bitte, Hallo, Nein | bitte is both please and you're welcome
+translate: Good evening! | | Guten Abend |
+translate: Goodbye! | formal | Auf Wiedersehen |
+gap: Ein Wasser, ___. | please | bitte |
+translate: See you tomorrow! | | Bis morgen | bis means until

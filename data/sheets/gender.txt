@@ -1,0 +1,13 @@
+Guessing the gender of a noun
+  Always learn a noun together with its article.
+  Some endings give it away:
+
+  der   -ling  -ismus  -ig  -or
+        days, months, seasons         der Montag, der Sommer
+  die   -ung  -heit  -keit  -schaft  -tion  -tät  -ik
+        most nouns ending in -e       die Lampe  (but: der Käse, der Junge)
+  das   -chen  -lein  -ment  -um
+        verbs used as nouns           das Essen
+
+  A compound takes the gender of its last part:
+        der Bahnhof = die Bahn + der Hof

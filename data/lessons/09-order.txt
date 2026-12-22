@@ -1,0 +1,31 @@
+title: Building sentences
+goal: put the words in the right order and ask questions
+words: was, wann, warum, morgen, jetzt, gehen, oft
+
+== The verb comes second
+In a statement the verb is always the second element. You can start with
+something else, but then the subject moves *behind* the verb.
+> Ich gehe heute ins Kino. | I'm going to the cinema today.
+> Heute gehe ich ins Kino. | Today I'm going to the cinema.
+> Morgen arbeiten wir. | Tomorrow we work.
+
+== Yes or no questions
+Start with the verb. German has no "do" or "does".
+> Kommst du heute? | Are you coming today?
+> Wohnt Anna in Berlin? | Does Anna live in Berlin?
+> Trinken Sie Kaffee? | Do you drink coffee? (formal)
+
+== Questions with a question word
+Question word first, verb second.
+> Wann kommst du? | When are you coming?
+> Was machst du morgen? | What are you doing tomorrow?
+> Warum lernst du Deutsch? | Why are you learning German?
+
+== practice
+order: Tomorrow we work. | | Morgen arbeiten wir / Wir arbeiten morgen | the verb comes second
+order: Today I'm going to the cinema. | start with heute | Heute gehe ich ins Kino | the verb comes second, the subject follows
+order: Does Anna live in Berlin? | | Wohnt Anna in Berlin | yes/no questions start with the verb
+order: When are you coming? | informal | Wann kommst du | question word, verb, subject
+choose: Jetzt ___ Kaffee. | I drink | trinke ich, ich trinke | the verb comes second
+translate: Are you coming today? | informal | Kommst du heute | yes/no questions start with the verb
+translate: What are you doing tomorrow? | informal | Was machst du morgen | question word, verb, subject

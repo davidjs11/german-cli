@@ -1,0 +1,32 @@
+title: der, die, das
+goal: use the three words for "the"
+words: der Mann, die Frau, das Kind, der Tisch, die Lampe, das Buch, der Hund, die Katze
+
+== Three words for "the"
+Every noun is masculine (*der*), feminine (*die*) or neuter (*das*). For things
+it has nothing to do with their meaning, so learn the article with the noun.
+> der Mann, der Tisch | the man, the table
+> die Frau, die Lampe | the woman, the lamp
+> das Kind, das Buch | the child, the book
+
+== Some help
+Most nouns ending in *-e* are die. All nouns ending in *-ung* are die, and all
+nouns ending in *-chen* are das. All nouns are written with a capital letter.
+> die Katze | the cat
+> die Wohnung | the apartment
+> das Mädchen | the girl
+
+== er, sie, es for things
+Things are he, she or it too, following their article.
+> Der Tisch ist neu. Er ist groß. | The table is new. It is big.
+> Die Lampe ist alt. Sie ist schön. | The lamp is old. It is beautiful.
+
+== practice
+choose: ___ Frau ist hier. | the | Die, Der, Das | die Frau
+choose: ___ Kind ist klein. | the | Das, Der, Die | das Kind
+choose: ___ Hund ist alt. | the | Der, Die, Das | der Hund
+choose: ___ Wohnung ist schön. | the | Die, Der, Das | nouns ending in -ung are die
+choose: Der Tisch ist neu. ___ ist groß. | it | Er, Sie, Es | der Tisch becomes er
+gap: Die Lampe ist alt. ___ ist schön. | it | Sie | die Lampe becomes sie
+translate: The book is new. | | Das Buch ist neu |
+translate: The man is tired. | | Der Mann ist müde |

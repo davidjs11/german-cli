@@ -1,0 +1,35 @@
+title: I have a dog
+goal: say what you have, and meet the accusative
+words: haben, der Bruder, die Schwester, der Schlüssel, das Handy
+
+== To have
+  ich  *habe*         wir  *haben*
+  du   *hast*         ihr  *habt*
+  er, sie, es  *hat*  sie, Sie  *haben*
+> Ich habe eine Schwester. | I have a sister.
+> Hast du ein Handy? | Do you have a cell phone?
+> Wir haben Zeit. | We have time.
+
+== A little change for der nouns
+What you have, see or buy is the object of the sentence. It goes in the
+*accusative*. Only der nouns change:
+
+  der → *den*    ein → *einen*    kein → *keinen*
+> Ich habe einen Hund. | I have a dog.
+> Er sucht den Schlüssel. | He is looking for the key.
+> Ich habe keinen Bruder. | I have no brother.
+
+== die and das stay the same
+> Ich sehe die Katze. | I see the cat.
+> Sie kauft das Buch. | She is buying the book.
+> Wir haben kein Auto. | We have no car.
+
+== practice
+gap: Du ___ ein Handy. | haben | hast | du hast
+gap: Anna ___ eine Schwester. | haben | hat | sie hat
+choose: Ich habe ___ Hund. | a · der Hund | einen, ein, eine | a der noun as object: ein becomes einen
+choose: Ich sehe ___ Katze. | the · die Katze | die, den, der | die does not change
+gap: Er sucht ___ Schlüssel. | the · der Schlüssel | den | a der noun as object: der becomes den
+gap: Ich habe ___ Bruder. | no · der Bruder | keinen | a der noun as object: kein becomes keinen
+translate: We have time. | | Wir haben Zeit |
+translate: I have a sister. | | Ich habe eine Schwester |

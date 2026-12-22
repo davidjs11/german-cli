@@ -1,0 +1,19 @@
+Cases and articles
+  nominative   who does it             Der Hund schläft.
+  accusative   who/what it's done to   Ich sehe den Hund.
+  dative       to/for whom             Ich helfe dem Hund.
+  genitive     whose                   das Haus des Mannes
+
+               masc.    fem.     neut.    plural
+  the    nom   der      die      das      die
+         acc   den      die      das      die
+         dat   dem      der      dem      den  (+n)
+         gen   des (+s) der      des (+s) der
+
+  a      nom   ein      eine     ein      -
+         acc   einen    eine     ein      -
+         dat   einem    einer    einem    -
+         gen   eines    einer    eines    -
+
+  Only the masculine changes in the accusative: der → den.
+  kein, mein, dein ... take the same endings as ein (plural: keine).
